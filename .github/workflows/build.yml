@@ -35,7 +35,15 @@ jobs:
           cd app_f
           flutter pub get
           flutter analyze --no-fatal-infos --no-fatal-warnings
-          flutter test test/engine_test.dart test/v03_test.dart test/v04_test.dart test/pron_test.dart test/dict_valid_test.dart
+          flutter test test/engine_test.dart test/v03_test.dart test/v04_test.dart test/pron_test.dart test/dict_valid_test.dart test/v053_test.dart
+          flutter test test/shots_test.dart || true
+          mkdir -p ../shots && cp /tmp/shots/*.png ../shots/ || true
+      - name: Upload screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: shots
+          path: shots
+        continue-on-error: true
       - name: Build release APK
         run: |
           cd app_f
@@ -51,6 +59,6 @@ jobs:
       - name: Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v0.5.3
-          name: English Zero 0.5.3
+          tag_name: v0.5.4
+          name: English Zero 0.5.4
           files: app_f/build/app/outputs/flutter-apk/app-release.apk

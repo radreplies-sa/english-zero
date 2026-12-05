@@ -11,7 +11,7 @@ class WelcomeGlow extends StatefulWidget {
 
 class _WelcomeGlowState extends State<WelcomeGlow> with SingleTickerProviderStateMixin {
   late final AnimationController c =
-      AnimationController(vsync: this, duration: const Duration(milliseconds: 4000));
+      AnimationController(vsync: this, duration: const Duration(milliseconds: 4500));
   bool gone = false;
 
   @override
@@ -28,10 +28,10 @@ class _WelcomeGlowState extends State<WelcomeGlow> with SingleTickerProviderStat
     super.dispose();
   }
 
-  // 0 -> 1 over the first 14%, hold, then 1 -> 0 over the last 18%.
+  // 0 -> 1 over the first 10%, hold, then 1 -> 0 over the last 15%.
   double _opacity(double t) {
-    if (t < 0.14) return Curves.easeOut.transform(t / 0.14);
-    if (t > 0.82) return Curves.easeIn.transform(1 - (t - 0.82) / 0.18);
+    if (t < 0.10) return Curves.easeOut.transform(t / 0.10);
+    if (t > 0.85) return Curves.easeIn.transform(1 - (t - 0.85) / 0.15);
     return 1;
   }
 
@@ -73,7 +73,7 @@ class _WelcomeGlowState extends State<WelcomeGlow> with SingleTickerProviderStat
                             fontSize: 17, fontWeight: FontWeight.w700, color: cs.primary)),
                     const SizedBox(height: 12),
                     Text(
-                        'هذا التطبيق صدقة جارية عن صاحبه وعن والدته.\nادعُ لها بالرحمة والمغفرة.',
+                        'هذا التطبيق صدقة جارية عن صاحبه وعن والدته.\nإن نفعك فادعُ لوالدته بالرحمة وادعُ له بالتوفيق وتيسير حاله.',
                         textAlign: TextAlign.center,
                         style: TextStyle(fontSize: 18, height: 1.7, color: cs.onSurface)),
                   ]),

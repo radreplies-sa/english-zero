@@ -79,15 +79,36 @@ void main() {
         await shot('lesson_step$i');
       }
     }
+    Future<void> tryTap(String lab, String name) async {
+      try {
+        final f = find.text(lab);
+        if (f.evaluate().isEmpty) return;
+        await t.ensureVisible(f.first);
+        await t.tap(f.first, warnIfMissed: false);
+        await t.pump(const Duration(milliseconds: 500));
+        await shot(name);
+      } catch (_) {}
+    }
+    Future<void> tabs(String tag) async {
+      for (final lab in ['مراجعة', 'تدريب', 'القاموس', 'IELTS', 'ملفي']) {
+        await tryTap(lab, '${tag}_tab_$lab');
+      }
+      await tryTap('خطتي ومهاراتي', '${tag}_plan');
+      await tryTap('الإعدادات', '${tag}_settings');
+    }
     await t.runAsync(() => db.setKv('theme', 'dark'));
     await boot();
     await shot('home_dark');
-    for (final lab in ['المراجعة', 'القاموس', 'حسابي']) {
-      if (find.text(lab).evaluate().isNotEmpty) {
-        await t.tap(find.text(lab).first);
-        await t.pump(const Duration(milliseconds: 500));
-        await shot('tab_$lab');
-      }
-    }
+    await tabs('dark');
+    await t.runAsync(() => db.setKv('theme', 'light'));
+    t.view.physicalSize = const Size(720, 1280);
+    t.view.devicePixelRatio = 2.0;
+    await boot();
+    await shot('small_home');
+    await tabs('small');
+    t.view.physicalSize = const Size(1080, 2160);
+    t.view.devicePixelRatio = 2.75;
+    await boot();
+    await tabs('light');
   });
 }
