@@ -63,7 +63,9 @@ class AppNotifier extends Notifier<AppData> {
 
   bool unitUnlocked(int idx) {
     if (idx == 0 || idx <= state.startIndex) return true;
-    final prev = orderedUnits[idx - 1];
+    final all = orderedUnits;
+    if (idx < 0 || idx > all.length) return false;
+    final prev = all[idx - 1];
     return (state.stars[prev.testId] ?? 0) > 0;
   }
 

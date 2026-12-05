@@ -86,3 +86,9 @@ Legend: DONE / NOT REAL / OPEN (v0.4)
 - review empty state buttons: NOT REAL (it already has "تدريب نقاط الضعف" and "تحديث")
 - levelNamesAr null-safe in home/study_plan: DONE; repo.levels[...]! in practice/home: NOT REAL (all six codes are always loaded)
 - current unit badge on the path: OPEN (optional)
+## #10 (state/db/study_plan)
+- unitUnlocked bounds guard: DONE
+- SRS interval >= 0 in gradeCard: NOT REAL (sm2 interval is at least 1 day, clamp 1..3650)
+- study_plan finished text (remaining == 0) and date-reached text: DONE
+- levelNamesAr null-safe: DONE (#9)
+- lib file list sent to Main (all 27 files); settings.dart and dictionary.dart exist.

@@ -61,13 +61,17 @@ class StudyPlanPage extends ConsumerWidget {
             },
             icon: const Icon(Icons.event),
             label: Text(target == null ? 'حدّد تاريخ الإنهاء المستهدف' : 'غيّر التاريخ المستهدف')),
-        if (daysLeft != null) ...[
+        if (remaining == 0) ...[
+          const SizedBox(height: 12),
+          const Text('🎉 مبروك! أنهيت كل الدروس. استمر بالمراجعة والتدريب للحفاظ على مستواك.',
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+        ] else if (daysLeft != null) ...[
           const SizedBox(height: 12),
           Container(
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(color: cs.primaryContainer, borderRadius: BorderRadius.circular(14)),
             child: daysLeft <= 0
-                ? const Text('وصل التاريخ المستهدف. اختر تاريخاً جديداً.')
+                ? const Text('وصل التاريخ المستهدف أو تجاوزته. اختر تاريخاً جديداً.')
                 : Builder(builder: (_) {
                     final perDay = (remaining / daysLeft!).ceil();
                     final perWeek = (remaining * 7 / daysLeft).ceil();
