@@ -16,9 +16,10 @@ class Q {
   final String q;
   final List<String> o;
   final int a;
-  const Q(this.q, this.o, this.a);
+  final String? why;
+  const Q(this.q, this.o, this.a, [this.why]);
   factory Q.fromJson(Map j) =>
-      Q(j['q'], (j['o'] as List).cast<String>(), j['a']);
+      Q(j['q'], (j['o'] as List).cast<String>(), j['a'], j['why'] as String?);
 }
 
 enum LessonType { vocab, grammar, sentences, listen, speak }

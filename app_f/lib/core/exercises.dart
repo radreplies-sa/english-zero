@@ -146,9 +146,10 @@ class ExerciseFactory {
         options: opts,
         answer: ans,
         topic: topic,
-        why: fill
+        why: q.why ??
+            (fill
             ? 'الجملة الصحيحة: ${stem.replaceFirst('___', opts[ans])}'
-            : 'راجع شرح القاعدة في «مرجع القواعد» من تبويب تدريب.');
+            : 'راجع شرح القاعدة في «مرجع القواعد» من تبويب تدريب.'));
   }
 
   Exercise buildEn(Sentence s, String topic) {

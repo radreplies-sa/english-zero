@@ -135,3 +135,4 @@ Legend: DONE / NOT REAL / OPEN (v0.4)
 - Spelling review: commit adultery = زنى (verb) and adultery = زنا (noun) are both correct by part of speech; no change needed: DONE
 - [ ] v0.5.0 content: no vulgar/violent/sexual/religiously sensitive items in packs or sentences (57 words + 12 sentences removed, 27 examples and 14 sentences neutralized, see tools/flagged_terms.txt)
 - [ ] pack glosses match their Arabic example (71 fixed); 113 empty examples filled; prep.json writing items all have a model; American spelling applied (note in IELTS strategy)
+- [ ] v0.5.1: 5 new grammar lessons (have got, few/little/enough, phrasal verbs, reporting passive, reduced relatives) with per-question Arabic explanations (field "why", shown after a wrong answer)
