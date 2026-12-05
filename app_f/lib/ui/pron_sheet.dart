@@ -5,18 +5,20 @@ import '../core/pron.dart';
 import '../state.dart';
 
 /// Opens the pronunciation check for a word or a sentence.
-void showPronSheet(BuildContext context, String text, {String? ar}) {
+void showPronSheet(BuildContext context, String text,
+    {String? ar, void Function(PronReport)? onResult}) {
   showModalBottomSheet(
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
-      builder: (_) => PronSheet(text: text, ar: ar));
+      builder: (_) => PronSheet(text: text, ar: ar, onResult: onResult));
 }
 
 class PronSheet extends ConsumerStatefulWidget {
   final String text;
   final String? ar;
-  const PronSheet({super.key, required this.text, this.ar});
+  final void Function(PronReport)? onResult;
+  const PronSheet({super.key, required this.text, this.ar, this.onResult});
   @override
   ConsumerState<PronSheet> createState() => _PronSheetState();
 }
@@ -55,6 +57,7 @@ class _PronSheetState extends ConsumerState<PronSheet> {
         rep = null;
       } else {
         rep = comparePron(widget.text, heard);
+        widget.onResult?.call(rep!);
       }
     });
   }

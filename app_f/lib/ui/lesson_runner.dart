@@ -6,6 +6,7 @@ import '../state.dart';
 import 'exercise_view.dart';
 import 'rich.dart';
 import 'pron_sheet.dart';
+import 'pron_review.dart';
 
 enum RunKind { lesson, test, exam, placement }
 
@@ -256,6 +257,25 @@ class _LessonRunnerState extends ConsumerState<LessonRunner> {
     ]);
   }
 
+  List<PronItem> _pronItems() {
+    final seen = <String>{};
+    final out = <PronItem>[];
+    for (final w in cfg.introWords) {
+      if (seen.add(w.en.toLowerCase())) out.add(PronItem(w.en, w.ar));
+    }
+    final letters = RegExp(r'[A-Za-z]');
+    var sentences = 0;
+    for (final e in cfg.exercises) {
+      final t = e.speak;
+      if (t == null || !letters.hasMatch(t) || sentences >= 6) continue;
+      if (seen.add(t.toLowerCase())) {
+        out.add(PronItem(t));
+        sentences++;
+      }
+    }
+    return out.length > 16 ? out.sublist(0, 16) : out;
+  }
+
   Widget _result(BuildContext context) {
     final isPlacement = cfg.kind == RunKind.placement;
     final good = isPlacement || passed;
@@ -290,6 +310,16 @@ class _LessonRunnerState extends ConsumerState<LessonRunner> {
                     padding: const EdgeInsets.only(top: 10),
                     child: Text('${badgeInfo[b]?[0] ?? '🏅'} وسام جديد: ${badgeInfo[b]?[1] ?? b}',
                         style: const TextStyle(fontSize: 17))),
+              if (cfg.kind == RunKind.lesson && _pronItems().isNotEmpty)
+                Padding(
+                    padding: const EdgeInsets.only(top: 16),
+                    child: OutlinedButton.icon(
+                        icon: const Icon(Icons.mic),
+                        label: const Text('تمرين نطق كلمات الدرس'),
+                        onPressed: () => Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (_) => PronReviewScreen(title: cfg.title, items: _pronItems()))))),
               const SizedBox(height: 24),
               FilledButton(
                   onPressed: () => Navigator.pop(context, pct),

@@ -1,7 +1,7 @@
 name: english_zero
 description: "A new Flutter project."
 publish_to: 'none'
-version: 0.5.1+5001
+version: 0.5.2+5002
 
 environment:
   sdk: ^3.14.0
