@@ -44,6 +44,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                   final idx = (t <= 0 ? 0 : (c * 6) ~/ (t + 1)).clamp(0, levelCodes.length - 1);
                   setState(() => levelChoice = levelCodes[idx]);
                 }))));
+    if (!mounted) return;
     setState(() => step = 2);
   }
 
@@ -55,9 +56,10 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
     await n.setKv('rm', '${time.minute}');
     await n.setKv('remind', remind ? '1' : '0');
     if (remind) {
-      final r = ref.read(reminderProvider);
-      await r.requestPermission();
-      await n.rearmReminders();
+      try {
+        await ref.read(reminderProvider).requestPermission();
+        await n.rearmReminders();
+      } catch (_) {} // a notification problem must not block onboarding
     }
     await n.setKv('onboarded', '1');
   }
