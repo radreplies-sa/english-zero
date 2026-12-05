@@ -88,5 +88,15 @@ int speakScore(String expected, String heard) {
       pool.removeAt(i);
     }
   }
-  return (hit * 100 / e.length).round();
+  // longest common subsequence rewards the right word order
+  final dp = List.generate(e.length + 1, (_) => List.filled(h.length + 1, 0));
+  for (var i = 1; i <= e.length; i++) {
+    for (var j = 1; j <= h.length; j++) {
+      dp[i][j] = e[i - 1] == h[j - 1]
+          ? dp[i - 1][j - 1] + 1
+          : (dp[i - 1][j] > dp[i][j - 1] ? dp[i - 1][j] : dp[i][j - 1]);
+    }
+  }
+  final lcs = dp[e.length][h.length];
+  return ((hit * 0.6 + lcs * 0.4) * 100 / e.length).round();
 }

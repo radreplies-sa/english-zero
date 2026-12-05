@@ -19,6 +19,8 @@ class Exercise {
   final String? hint;
   final String? pic; // big emoji picture shown above the question
   final bool grid; // options are pictures shown in a grid
+  final String? why; // short Arabic explanation shown after a wrong answer
+  final Exercise Function()? alt; // a different form of the same item, used for the retry
   const Exercise(this.type,
       {this.prompt = '',
       this.text,
@@ -33,7 +35,9 @@ class Exercise {
       this.rtl = false,
       this.hint,
       this.pic,
-      this.grid = false});
+      this.grid = false,
+      this.why,
+      this.alt});
 }
 
 /// Emoji pictures for concrete words (loaded from assets/emoji.json).
@@ -90,7 +94,9 @@ class ExerciseFactory {
         options: opts,
         answer: opts.indexOf(w.ar),
         cardId: w.id,
-        topic: topic);
+        topic: topic,
+        why: 'معنى «${w.en}» هو «${w.ar}».',
+        alt: () => mcqArEn(w, topic));
   }
 
   Exercise mcqArEn(Word w, String topic) {
@@ -103,7 +109,9 @@ class ExerciseFactory {
         options: opts,
         answer: opts.indexOf(w.en),
         cardId: w.id,
-        topic: topic);
+        topic: topic,
+        why: '«${w.ar}» بالإنجليزية هي: ${w.en}.',
+        alt: () => hasPic(w) ? picToWord(w, topic) : listenWord(w, topic));
   }
 
   Exercise listenWord(Word w, String topic) => Exercise(ExType.listenType,
@@ -112,6 +120,8 @@ class ExerciseFactory {
       text: w.en,
       cardId: w.id,
       topic: topic,
+        why: 'الكلمة هي ${w.en} ومعناها «${w.ar}».',
+      alt: () => mcqEnAr(w, topic),
       hint: w.ar);
 
   Exercise matchSet(List<Word> input, String topic) {
@@ -133,7 +143,10 @@ class ExerciseFactory {
         text: stem,
         options: q.o,
         answer: q.a,
-        topic: topic);
+        topic: topic,
+        why: fill
+            ? 'الجملة الصحيحة: ${stem.replaceFirst('___', q.o[q.a])}'
+            : 'راجع شرح القاعدة في «مرجع القواعد» من تبويب تدريب.');
   }
 
   Exercise buildEn(Sentence s, String topic) {
@@ -145,7 +158,8 @@ class ExerciseFactory {
         target: t,
         chips: [...t]..shuffle(rnd),
         speak: s.en,
-        topic: topic);
+        topic: topic,
+        why: 'الجملة الصحيحة: ${s.en}');
   }
 
   Exercise buildAr(Sentence s, String topic) {
@@ -158,12 +172,16 @@ class ExerciseFactory {
         speak: s.en,
         rtl: false,
         topic: topic,
+        why: 'الترجمة الصحيحة: ${s.ar}',
         hint: 'ar');
   }
 
   Exercise transMcq(Sentence s, String topic, {bool toAr = true}) {
-    final others = _pick<Sentence>(sentPool, 3, (x) => x.en != s.en);
     final correct = toAr ? s.ar : s.en;
+    final cand = _pick<Sentence>(sentPool, 14, (x) => x.en != s.en);
+    int len(Sentence x) => (toAr ? x.ar : x.en).length;
+    cand.sort((a, b) => (len(a) - correct.length).abs().compareTo((len(b) - correct.length).abs()));
+    final others = cand.take(3).toList();
     final opts = [correct, ...others.map((e) => toAr ? e.ar : e.en)]..shuffle(rnd);
     return Exercise(ExType.mcq,
         prompt: toAr ? 'اختر الترجمة الصحيحة' : 'How do you say this in English?',
@@ -172,7 +190,8 @@ class ExerciseFactory {
         speak: toAr ? s.en : null,
         options: opts,
         answer: opts.indexOf(correct),
-        topic: topic);
+        topic: topic,
+        why: '${s.en} = ${s.ar}');
   }
 
   Exercise listenSentence(Sentence s, String topic) => Exercise(ExType.listenType,
@@ -180,6 +199,7 @@ class ExerciseFactory {
       speak: s.en,
       text: s.en,
       topic: topic,
+        why: '${s.en} = ${s.ar}',
       hint: s.ar);
 
   Exercise speakSentence(Sentence s, String topic) => Exercise(ExType.speak,
@@ -214,7 +234,9 @@ class ExerciseFactory {
         options: opts,
         answer: opts.indexOf(w.en),
         cardId: w.id,
-        topic: topic);
+        topic: topic,
+        why: 'الصورة تعني ${w.en} («${w.ar}»).',
+        alt: () => wordToPic(w, topic));
   }
 
   Exercise wordToPic(Word w, String topic) {
@@ -228,7 +250,9 @@ class ExerciseFactory {
         options: opts,
         answer: opts.indexOf(pic),
         cardId: w.id,
-        topic: topic);
+        topic: topic,
+        why: '«${w.en}» تعني «${w.ar}» وهذه صورتها.',
+        alt: () => mcqEnAr(w, topic));
   }
 
   bool canSpell(Word w) =>
@@ -246,7 +270,9 @@ class ExerciseFactory {
         speak: w.en,
         hint: 'spell',
         cardId: w.id,
-        topic: topic);
+        topic: topic,
+        why: 'الإملاء الصحيح: ${w.en}',
+        alt: () => hasPic(w) ? picToWord(w, topic) : mcqEnAr(w, topic));
   }
 
   bool canPicSentence(Word w) =>
@@ -264,7 +290,8 @@ class ExerciseFactory {
         options: opts,
         answer: opts.indexOf(w.ex),
         cardId: w.id,
-        topic: topic);
+        topic: topic,
+        why: 'الجملة الصحيحة: ${w.ex}');
   }
 
   /// Picture practice: a mix of the picture exercise types.

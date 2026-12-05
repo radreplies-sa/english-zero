@@ -35,7 +35,7 @@ jobs:
           cd app_f
           flutter pub get
           flutter analyze --no-fatal-infos --no-fatal-warnings
-          flutter test test/engine_test.dart test/v03_test.dart
+          flutter test test/engine_test.dart test/v03_test.dart test/v04_test.dart
       - name: Build release APK
         run: |
           cd app_f
@@ -51,6 +51,6 @@ jobs:
       - name: Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v0.3.1
-          name: English Zero 0.3.1
+          tag_name: v0.4.0
+          name: English Zero 0.4.0
           files: app_f/build/app/outputs/flutter-apk/app-release.apk

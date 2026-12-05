@@ -214,7 +214,7 @@ class _SpeedRoundState extends ConsumerState<SpeedRoundPage> {
     final ok = i == cur!.answer;
     if (ok) score++;
     setState(() {
-      note = ok ? '✅' : '❌ ${cur!.options[cur!.answer]}';
+      note = ok ? 'السؤال السابق: ✅' : 'السؤال السابق: ❌ ${cur!.options[cur!.answer]}';
       _next();
     });
   }

@@ -61,6 +61,9 @@ class RichBody extends StatelessWidget {
             child: _rich(context, m[2]!)));
       }
     }
+    if (out.isEmpty && s.trim().isNotEmpty) {
+      out.add(Text(_plain(s).trim(), style: const TextStyle(fontSize: 16, height: 1.6)));
+    }
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: out);
   }
 

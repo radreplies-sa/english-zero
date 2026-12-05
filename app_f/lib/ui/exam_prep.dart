@@ -394,6 +394,26 @@ class _WritingPageState extends ConsumerState<WritingPage> {
         Text('${checks.where((e) => e).length} من ${checklist.length}',
             style: const TextStyle(fontWeight: FontWeight.w700)),
         const SizedBox(height: 10),
+        if (widget.m['model'] != null)
+          ExpansionTile(
+            title: const Text('نموذج إجابة وتحليله', style: TextStyle(fontWeight: FontWeight.w800)),
+            subtitle: const Text('اكتب إجابتك أولاً ثم قارن'),
+            children: [
+              Directionality(
+                  textDirection: TextDirection.ltr,
+                  child: SelectableText(widget.m['model'], style: const TextStyle(fontSize: 16, height: 1.6))),
+              const SizedBox(height: 10),
+              const Text(
+                  'لماذا هذا النموذج جيد (حسب معايير IELTS):\n'
+                  '• الإجابة عن السؤال: يوضح الرأي من المقدمة ويبقى عليه حتى النهاية.\n'
+                  '• الترابط: فقرة لكل فكرة، وعبارات ربط مثل However و In addition و In conclusion.\n'
+                  '• المفردات: كلمات متنوعة بدون تكرار ممل، مع أمثلة محددة.\n'
+                  '• القواعد: جمل بسيطة ومركبة بلا أخطاء، وأزمنة صحيحة.\n'
+                  'قارن: هل عندك رأي واضح؟ هل لكل فقرة مثال؟ هل راجعت الأخطاء؟',
+                  style: TextStyle(height: 1.6)),
+              const SizedBox(height: 10),
+            ],
+          ),
         OutlinedButton(
             onPressed: () => Navigator.push(context,
                 MaterialPageRoute(builder: (_) => PhraseBankPage(widget.phrases))),

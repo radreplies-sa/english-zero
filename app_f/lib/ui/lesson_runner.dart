@@ -40,7 +40,8 @@ class _LessonRunnerState extends ConsumerState<LessonRunner> {
   int pos = 0;
   int correct = 0;
   int answered = 0;
-  final retried = <Exercise>{};
+  final retried = <Exercise>{}; // originals that were missed once
+  final retryItems = <Exercise>{}; // the requeued second attempts
   bool introDone = false;
   bool finished = false;
   List<String> newBadges = [];
@@ -65,17 +66,23 @@ class _LessonRunnerState extends ConsumerState<LessonRunner> {
     final ex = queue[pos];
     final db = ref.read(dbProvider);
     await db.recordAnswer(ex.topic, ok);
-    if (ex.cardId != null) {
+    if (ex.cardId != null && !retryItems.contains(ex)) {
       await db.gradeCard(ex.cardId!, ok ? 4 : 1);
     }
-    final first = !retried.contains(ex);
+    final isRetry = retryItems.contains(ex);
+    final first = !isRetry;
     if (first) {
       answered++;
       if (ok) correct++;
     }
+    if (isRetry && ok && ex.cardId != null) {
+      await db.gradeCard(ex.cardId!, 3); // learned on the second try
+    }
     if (!ok && first && cfg.kind == RunKind.lesson) {
       retried.add(ex);
-      queue.add(ex); // adaptive: repeat missed items once more
+      final again = ex.alt?.call() ?? ex; // ask it in a different form
+      retryItems.add(again);
+      queue.add(again);
     }
     if (pos + 1 >= queue.length) {
       await _finish();
@@ -123,8 +130,14 @@ class _LessonRunnerState extends ConsumerState<LessonRunner> {
     final prog = pos / queue.length;
     return Column(children: [
       LinearProgressIndicator(value: prog, minHeight: 6),
-      Expanded(
-          child: ExerciseView(queue[pos], _answered, key: ValueKey('${pos}_${queue[pos].hashCode}'))),
+      if (retryItems.contains(queue[pos]))
+        Container(
+            width: double.infinity,
+            color: Colors.amber.withValues(alpha: 0.25),
+            padding: const EdgeInsets.all(6),
+            child: const Text('🔁 مراجعة سؤال أخطأت فيه قبل قليل',
+                textAlign: TextAlign.center)),
+      Expanded(child: ExerciseView(queue[pos], _answered, key: ValueKey('step_$pos'))),
     ]);
   }
 
@@ -200,7 +213,11 @@ class _LessonRunnerState extends ConsumerState<LessonRunner> {
           child: Row(children: [
             if (introIdx > 0)
               OutlinedButton(
-                  onPressed: () => setState(() => introIdx--), child: const Text('السابق')),
+                  onPressed: () {
+                    setState(() => introIdx--);
+                    sp.speak(cfg.introWords[introIdx].en);
+                  },
+                  child: const Text('السابق')),
             const Spacer(),
             FilledButton(
                 onPressed: () {

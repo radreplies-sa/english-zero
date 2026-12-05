@@ -46,6 +46,27 @@ class DialoguePage extends ConsumerStatefulWidget {
 class _DialoguePageState extends ConsumerState<DialoguePage> {
   bool showAr = true;
   int? playing;
+  int? myRole; // null = listening mode; 0 = I speak the first side, 1 = the second
+  int step = 0;
+
+  bool _mine(int i) => myRole != null && i % 2 == myRole;
+
+  void _advance(List lines) {
+    if (step + 1 >= lines.length) {
+      setState(() => step = lines.length);
+      return;
+    }
+    setState(() => step++);
+    if (!_mine(step)) ref.read(speechProvider).speak(lines[step]['en']);
+  }
+
+  void _startRole(int role, List lines) {
+    setState(() {
+      myRole = role;
+      step = 0;
+    });
+    if (!_mine(0)) ref.read(speechProvider).speak(lines[0]['en']);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -58,9 +79,24 @@ class _DialoguePageState extends ConsumerState<DialoguePage> {
             title: const Text('إظهار الترجمة العربية'),
             value: showAr,
             onChanged: (v) => setState(() => showAr = v)),
-        const Text('اضغط على أي جملة لتسمعها بصوت واضح وبطيء.'),
-        const SizedBox(height: 10),
-        for (var i = 0; i < lines.length; i++)
+        const Text('اضغط على أي جملة لتسمعها بصوت واضح وبطيء. اضغط ➕ لإضافة الجملة إلى المراجعة.'),
+        const SizedBox(height: 8),
+        if (myRole == null)
+          Wrap(spacing: 8, children: [
+            OutlinedButton(onPressed: () => _startRole(0, lines), child: const Text('تمثيل أدوار: أبدأ أنا')),
+            OutlinedButton(onPressed: () => _startRole(1, lines), child: const Text('تمثيل أدوار: أرد أنا')),
+          ])
+        else
+          Row(children: [
+            Expanded(
+                child: Text(step >= lines.length
+                    ? '🎉 أنهيت الحوار'
+                    : (_mine(step) ? '🎤 دورك: اقرأ الجملة بصوت عالٍ ثم اضغط «قلتها»' : '🔊 اسمع الطرف الآخر')),
+            ),
+            TextButton(onPressed: () => setState(() => myRole = null), child: const Text('خروج')),
+          ]),
+        const SizedBox(height: 8),
+        for (var i = 0; i < (myRole == null ? lines.length : (step + 1).clamp(0, lines.length)); i++)
           Align(
             alignment: i.isEven ? Alignment.centerLeft : Alignment.centerRight,
             child: Container(
@@ -89,6 +125,22 @@ class _DialoguePageState extends ConsumerState<DialoguePage> {
                               child: Text(lines[i]['en'],
                                   style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700))),
                         ])),
+                    if (myRole == null)
+                      Align(
+                          alignment: Alignment.centerRight,
+                          child: IconButton(
+                              tooltip: 'أضف للمراجعة',
+                              icon: const Icon(Icons.add_circle_outline),
+                              onPressed: () async {
+                                final en = lines[i]['en'] as String;
+                                await ref.read(dbProvider).ensureCard(
+                                    en.toLowerCase(), en, lines[i]['ar'] as String, '', 'dialogue');
+                                await ref.read(appProvider.notifier).refresh();
+                                if (context.mounted) {
+                                  ScaffoldMessenger.of(context)
+                                      .showSnackBar(const SnackBar(content: Text('أُضيفت للمراجعة')));
+                                }
+                              })),
                     if (showAr)
                       Padding(
                           padding: const EdgeInsets.only(top: 4),
@@ -98,6 +150,12 @@ class _DialoguePageState extends ConsumerState<DialoguePage> {
               ),
             ),
           ),
+        if (myRole != null && step < lines.length)
+          FilledButton(
+              onPressed: () => _advance(lines),
+              child: Padding(
+                  padding: const EdgeInsets.all(10),
+                  child: Text(_mine(step) ? 'قلتها' : 'التالي'))),
         const SizedBox(height: 10),
         FilledButton(
             onPressed: () {

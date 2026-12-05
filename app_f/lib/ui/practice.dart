@@ -1,9 +1,11 @@
+import 'dart:math';
 import 'package:flutter/services.dart';
 import '../core/models.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import '../core/exercises.dart';
 import '../core/extra.dart';
+import '../data/db.dart' show todayNum;
 import '../state.dart';
 import 'alphabet.dart';
 import 'dialogues.dart';
@@ -11,11 +13,12 @@ import 'games.dart';
 import 'grammar_hub.dart';
 import 'invite.dart';
 import 'lesson_runner.dart';
+import 'study_plan.dart';
 
 /// Opens a practice run made of the given exercises.
-Future<void> runExercises(BuildContext c, String id, String title, List<Exercise> ex) async {
-  if (ex.isEmpty) return;
-  await Navigator.push(
+Future<int?> runExercises(BuildContext c, String id, String title, List<Exercise> ex) async {
+  if (ex.isEmpty) return null;
+  return await Navigator.push<int>(
       c,
       MaterialPageRoute(
           builder: (_) => LessonRunner(RunConfig(
@@ -45,10 +48,67 @@ class PracticeTab extends ConsumerWidget {
   void _go(BuildContext c, Widget w) =>
       Navigator.push(c, MaterialPageRoute(builder: (_) => w));
 
+  Future<void> _daily(BuildContext context, WidgetRef ref) async {
+    final repo = ref.read(contentProvider);
+    final n = ref.read(appProvider.notifier);
+    final day = todayNum();
+    var idx = 0;
+    for (var i = 0; i < levelCodes.length; i++) {
+      final lv = repo.levels[levelCodes[i]]!;
+      if (lv.units.any((u) => u.lessons.any(n.lessonDone))) idx = i;
+    }
+    final pool = <Word>[
+      for (var i = max(0, idx - 1); i <= idx; i++) ...repo.levels[levelCodes[i]]!.words
+    ];
+    final rnd = Random(day);
+    final f = ExerciseFactory(pool, allSents(repo), rnd: rnd);
+    final ws = [...pool]..shuffle(rnd);
+    final ex = <Exercise>[
+      for (final w in ws.take(4)) f.mcqEnAr(w, ''),
+      for (final w in ws.skip(4).take(2)) f.mcqArEn(w, ''),
+      ...f.pictureSet(ws, 2, ''),
+      ...f.spellSet(ws, 1, ''),
+      ...[for (final s in (allSents(repo)..shuffle(rnd)).take(2)) f.buildEn(s, '')],
+    ]..shuffle(rnd);
+    final pct = await runExercises(context, 'daily', 'تحدي اليوم', ex);
+    if (pct != null && pct >= 70 && ref.read(appProvider).kv['dc'] != '$day') {
+      await ref.read(dbProvider).addXp(30);
+      await n.setKv('dc', '$day');
+    }
+  }
+
+  Future<void> _weak(BuildContext context, WidgetRef ref) async {
+    final repo = ref.read(contentProvider);
+    final cards = await ref.read(dbProvider).weakCards(limit: 15);
+    if (!context.mounted) return;
+    if (cards.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          content: Text('لا توجد كلمات ضعيفة الآن. أكمل بعض الدروس وستظهر هنا الكلمات التي أخطأت فيها.')));
+      return;
+    }
+    final words = [for (final c in cards) Word(c.en, c.ar, c.ex, '')];
+    final f = ExerciseFactory(allWords(repo, level: null), allSents(repo));
+    final ex = <Exercise>[
+      for (final w in words) f.mcqEnAr(w, ''),
+      for (final w in words.take(8)) f.mcqArEn(w, ''),
+      ...f.spellSet(words, 3, ''),
+    ]..shuffle();
+    await runExercises(context, 'weak', 'كلماتي الضعيفة', ex);
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final repo = ref.read(contentProvider);
+    final app = ref.watch(appProvider);
+    final doneToday = app.kv['dc'] == '${todayNum()}';
     return ListView(padding: const EdgeInsets.all(14), children: [
+      _card(context, doneToday ? '✅' : '🎯', 'تحدي اليوم',
+          doneToday ? 'أنهيت تحدي اليوم. عد غداً لتحدٍّ جديد' : '10 أسئلة متنوعة، وأنجزها بنسبة 70% لتأخذ +30 نقطة',
+          () => _daily(context, ref)),
+      _card(context, '🔁', 'كلماتي الضعيفة', 'تدريب على الكلمات التي أخطأت فيها أكثر',
+          () => _weak(context, ref)),
+      _card(context, '🗓️', 'خطتي ومهاراتي', 'حدّد موعداً لإنهاء الدورة وشاهد إتقانك لكل مهارة',
+          () => _go(context, const StudyPlanPage())),
       _card(context, '🖼️', 'تدريب بالصور', 'خمّن الكلمة أو الجملة من الصورة، واكتب الكلمة بالحروف',
           () => _go(context, const PicturePickerPage())),
       _card(context, '📘', 'مرجع القواعد', 'شرح بالعربية + أمثلة + تمارين لكل موضوع',

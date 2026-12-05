@@ -263,5 +263,36 @@ STRAT=[
 {"t":"نصائح يوم الاختبار","b":"احضر هويتك الأصلية، نم جيداً، لا تغيّر أسلوبك في الكتابة ذلك اليوم، راقب الوقت، ولا تتوقف عند سؤال صعب: انتقل وعد إليه لاحقاً. هذا القسم تدريبي ولا يمثّل أسئلة الاختبار الرسمية، فاستخدم أيضاً المواد الرسمية المجانية من British Council وETS."},
 ]
 out={"vocab":V,"reading":R,"listening":L,"writing":[{"type":a,"q":b} for a,b in W_PROMPTS],"speaking":[{"part":a,"topic":b,"q":c} for a,b,c in S_PROMPTS],"phrases":[{"t":a,"items":b.split("|")} for a,b in PHRASES],"strategy":STRAT}
+MODELS={
+0:("""Opinions differ on the best age to start a foreign language. Some people believe that primary school is ideal, while others prefer to wait until secondary school. In my opinion, an early start is better.
+
+Supporters of waiting argue that young children should first master their own language and that the school day is already full. There is some truth in this, since a weak foundation in the mother tongue can make learning another language harder.
+
+However, I believe the advantages of starting early are greater. Young children copy sounds easily, so their pronunciation is usually better, and they are less afraid of making mistakes. For example, children who start English at six often speak with more confidence at twelve than students who begin later. Short, playful lessons also do not need much time in the timetable.
+
+In conclusion, although waiting has some logic, I think primary school is the best time to begin, provided that lessons are enjoyable and do not replace core subjects."""),
+1:("""Technology has changed daily life, and many people say it makes things easier. I agree to a large extent, but not completely.
+
+On the positive side, technology saves time and effort. Online banking, maps and messaging apps let us do in minutes what once took hours. It also gives people access to education and information wherever they live. For instance, a student in a small village can now follow a university lecture online.
+
+On the other hand, technology brings new difficulties. Many people spend too long on their phones, which can harm sleep and relationships, and jobs that machines can do are disappearing. Moreover, we depend on devices so much that a simple failure can stop our work.
+
+In conclusion, technology makes life easier in most ways, but we must use it wisely so that it serves us and does not control us."""),
+3:("""Some people argue that public transport should be free. I partly agree, because free transport would help the environment and poorer families, but it would also create financial problems.
+
+The main benefit is that more people would leave their cars at home. This would reduce traffic and pollution in crowded cities. In addition, families with low incomes would save money and find it easier to reach work and school.
+
+However, public transport is expensive to run, and the money must come from somewhere. Without ticket income, governments would need to raise taxes or reduce other services. Free buses might also become overcrowded, which would make the service worse for everyone.
+
+To sum up, I believe transport should be free for children, students and the elderly, while other passengers pay a small fee. This keeps the main benefits and keeps the system affordable."""),
+5:("""Online learning has grown quickly, and some people think it will replace traditional classrooms. In my view this is mostly a positive development, but classrooms will remain important.
+
+The biggest advantage of online study is flexibility. Students can learn at any time and repeat lessons as often as they need. It is also cheaper, and it lets people in remote areas study with good teachers. For example, many adults complete professional courses in the evening after work.
+
+Nevertheless, there are disadvantages. Some students lose motivation without a teacher and classmates, and younger children need guidance and social contact. Practical subjects such as science labs are also difficult to teach on a screen.
+
+In conclusion, online learning is a valuable addition to education, but the best results come from combining it with face-to-face teaching."""),
+}
+for i,t in MODELS.items(): out['writing'][i]['model']=t
 json.dump(out,open('../app_f/assets/prep.json','w'),ensure_ascii=False,separators=(',',':'))
 print(len(V),len(R),len(L))

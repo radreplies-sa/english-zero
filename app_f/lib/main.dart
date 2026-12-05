@@ -15,9 +15,24 @@ import 'core/extra.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  final db = await AppDb.open();
-  final repo = await ContentRepo.load();
-  await loadPics();
+  final AppDb db;
+  final ContentRepo repo;
+  try {
+    db = await AppDb.open();
+    repo = await ContentRepo.load();
+    await loadPics();
+  } catch (e) {
+    runApp(const MaterialApp(
+        home: Scaffold(
+            body: Center(
+                child: Padding(
+                    padding: EdgeInsets.all(24),
+                    child: Text(
+                        'تعذر تشغيل التطبيق. أعد تشغيله، وإن تكرر ذلك فأعد تثبيته (تقدمك محفوظ على الجهاز ما لم تحذف بيانات التطبيق).',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(fontSize: 18))))));
+    return;
+  }
   runApp(ProviderScope(
     overrides: [dbProvider.overrideWithValue(db), contentProvider.overrideWithValue(repo)],
     child: const EnglishApp(),

@@ -11,8 +11,12 @@ class ReminderService {
     if (_init) return;
     try {
       tzdata.initializeTimeZones();
-      final info = await FlutterTimezone.getLocalTimezone();
-      tz.setLocalLocation(tz.getLocation(info.identifier));
+      try {
+        final info = await FlutterTimezone.getLocalTimezone();
+        tz.setLocalLocation(tz.getLocation(info.identifier));
+      } catch (_) {
+        tz.setLocalLocation(tz.getLocation('Asia/Riyadh')); // safe default for this app's audience
+      }
       await _p.initialize(
           settings: const InitializationSettings(
               android: AndroidInitializationSettings('@mipmap/ic_launcher')));

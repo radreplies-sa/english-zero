@@ -30,8 +30,8 @@ class _DictionaryTabState extends ConsumerState<DictionaryTab> {
           has.add(e);
         }
       }
-      if (exact.length + starts.length + has.length > 400) break;
     }
+    starts.sort((a, b) => a.en.length.compareTo(b.en.length));
     return [...exact, ...starts, ...has].take(80).toList();
   }
 

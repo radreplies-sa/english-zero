@@ -23,6 +23,7 @@ class _ExerciseViewState extends ConsumerState<ExerciseView> {
   final placed = <int>[]; // indices into chips
   // match
   late List<String> leftItems, rightItems;
+  Map<String, String> arToEn = {};
   String? selLeft;
   final matched = <String>{};
   int wrongTaps = 0;
@@ -39,6 +40,7 @@ class _ExerciseViewState extends ConsumerState<ExerciseView> {
   void initState() {
     super.initState();
     if (ex.type == ExType.match) {
+      arToEn = {for (final p in ex.pairs) p[1]: p[0]};
       leftItems = [for (final p in ex.pairs) p[0]]..shuffle();
       rightItems = [for (final p in ex.pairs) p[1]]..shuffle();
     }
@@ -142,7 +144,7 @@ class _ExerciseViewState extends ConsumerState<ExerciseView> {
     switch (ex.type) {
       case ExType.mcq:
       case ExType.fill:
-        ans = ex.options[ex.answer];
+        ans = (ex.answer >= 0 && ex.answer < ex.options.length) ? ex.options[ex.answer] : '';
       case ExType.build:
         ans = ex.target.join(ex.hint == 'spell' ? '' : ' ');
       case ExType.listenType:
@@ -166,6 +168,10 @@ class _ExerciseViewState extends ConsumerState<ExerciseView> {
           Padding(
               padding: const EdgeInsets.only(top: 4),
               child: Text('الإجابة: $ans', style: const TextStyle(fontSize: 16))),
+        if (!correct && ex.why != null)
+          Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Text('💡 ${ex.why}', style: const TextStyle(fontSize: 15))),
         if (ex.type == ExType.speak && score > 0)
           Text('دقة النطق: $score%'),
       ]),
@@ -392,12 +398,7 @@ class _ExerciseViewState extends ConsumerState<ExerciseView> {
     }
   }
 
-  String _enOf(String ar) {
-    for (final p in ex.pairs) {
-      if (p[1] == ar) return p[0];
-    }
-    return '';
-  }
+  String _enOf(String ar) => arToEn[ar] ?? '';
 
   Widget _matchTile(String t, bool left, bool done, bool selected) {
     final cs = Theme.of(context).colorScheme;
