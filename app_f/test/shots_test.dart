@@ -29,7 +29,7 @@ void main() {
   testWidgets('shots', (t) async {
     await font('Roboto', ['/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf']);
     await font('NotoArabicTest', ['/usr/share/fonts/truetype/noto/NotoSansArabic-Regular.ttf']);
-    await font('MaterialIcons', [Platform.environment['HOME']! + '/android/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf']);
+    await font('MaterialIcons', [Platform.environment['HOME']! + '/android/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf', (Platform.environment['FLUTTER_ROOT'] ?? '/nonexistent') + '/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf']);
     t.view.physicalSize = const Size(1080, 2160);
     t.view.devicePixelRatio = 2.75;
     final repo = (await t.runAsync(() => ContentRepo.load()))!;
