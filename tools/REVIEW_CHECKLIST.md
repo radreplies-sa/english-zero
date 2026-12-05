@@ -123,3 +123,6 @@ Legend: DONE / NOT REAL / OPEN (v0.4)
 - prep.json: all reading/listening answers checked against the texts; l4 gender-based question replaced (text has no gender); 2 mcq option sets rebalanced; positions spread; writing items without model are intentional open exercises (app guards for missing model): DONE
 - emoji.json: removed 33 risky/unclear keys (incl. stupid, prison, jail, neck), replaced 22 with emoji that render on older Android, added 15 animal keys; keys already lowercase/trimmed: DONE
 - Note: tools/gen_dialogues.py and tools/gen_grammar.py regenerate the old JSON; do not re-run them over the fixed files.
+
+## v0.4.9
+- Dictionary: Gemini points checked. Same word+POS conflicts: none exist (drunkard, oppressor, outcast have different POS). Real: wrong drunkard gloss and 8 odd glosses fixed (lightsaber, tumbler, feed, nourish, supply, outcast, oppressor adj): DONE
