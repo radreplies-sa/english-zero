@@ -28,10 +28,15 @@ jobs:
       - name: Raise Gradle memory for the CI runner (7 GB RAM)
         run: |
           sed -i 's/org.gradle.jvmargs=.*/org.gradle.jvmargs=-Xmx3g -XX:MaxMetaspaceSize=1g/; s/kotlin.daemon.jvmargs=.*/kotlin.daemon.jvmargs=-Xmx2g/; s/kotlin.compiler.execution.strategy=.*/kotlin.compiler.execution.strategy=daemon/' app_f/android/gradle.properties
-      - name: Build release APK
+      - name: Analyze and test
         run: |
           cd app_f
           flutter pub get
+          flutter analyze --no-fatal-infos --no-fatal-warnings
+          flutter test
+      - name: Build release APK
+        run: |
+          cd app_f
           flutter build apk --release
       - name: Put APK on the download page
         run: |
@@ -44,6 +49,6 @@ jobs:
       - name: Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v0.2.0
-          name: English Zero 0.2.0
+          tag_name: v0.3.0
+          name: English Zero 0.3.0
           files: app_f/build/app/outputs/flutter-apk/app-release.apk

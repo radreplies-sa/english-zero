@@ -17,6 +17,8 @@ class Exercise {
   final String topic;
   final bool rtl; // text is Arabic
   final String? hint;
+  final String? pic; // big emoji picture shown above the question
+  final bool grid; // options are pictures shown in a grid
   const Exercise(this.type,
       {this.prompt = '',
       this.text,
@@ -29,7 +31,15 @@ class Exercise {
       this.cardId,
       this.topic = '',
       this.rtl = false,
-      this.hint});
+      this.hint,
+      this.pic,
+      this.grid = false});
+}
+
+/// Emoji pictures for concrete words (loaded from assets/emoji.json).
+class Pics {
+  static Map<String, String> map = {};
+  static String? of(String en) => map[en.toLowerCase()];
 }
 
 String normEn(String s) => s
@@ -155,6 +165,112 @@ class ExerciseFactory {
       topic: topic,
       hint: s.ar);
 
+  List<MapEntry<String, String>> _picOthers(Word w, int n) {
+    final mine = Pics.of(w.en);
+    final c = Pics.map.entries
+        .where((x) => x.key != w.en.toLowerCase() && x.value != mine)
+        .toList()
+      ..shuffle(rnd);
+    final seen = <String>{};
+    final out = <MapEntry<String, String>>[];
+    for (final x in c) {
+      if (seen.add(x.value)) out.add(x);
+      if (out.length == n) break;
+    }
+    return out;
+  }
+
+  bool hasPic(Word w) => Pics.of(w.en) != null;
+
+  Exercise picToWord(Word w, String topic) {
+    final opts = [w.en, ..._picOthers(w, 3).map((e) => e.key)]..shuffle(rnd);
+    return Exercise(ExType.mcq,
+        prompt: 'ما الكلمة التي تصف هذه الصورة؟',
+        pic: Pics.of(w.en),
+        options: opts,
+        answer: opts.indexOf(w.en),
+        cardId: w.id,
+        topic: topic);
+  }
+
+  Exercise wordToPic(Word w, String topic) {
+    final pic = Pics.of(w.en)!;
+    final opts = [pic, ..._picOthers(w, 3).map((e) => e.value)]..shuffle(rnd);
+    return Exercise(ExType.mcq,
+        prompt: 'اختر الصورة المناسبة للكلمة',
+        text: w.en,
+        speak: w.en,
+        grid: true,
+        options: opts,
+        answer: opts.indexOf(pic),
+        cardId: w.id,
+        topic: topic);
+  }
+
+  bool canSpell(Word w) =>
+      RegExp(r'^[A-Za-z]{3,9}$').hasMatch(w.en);
+
+  Exercise spellWord(Word w, String topic) {
+    final t = w.en.toLowerCase().split('');
+    return Exercise(ExType.build,
+        prompt: 'رتّب الحروف لتكتب الكلمة بالإنجليزية',
+        text: w.ar,
+        rtl: true,
+        pic: Pics.of(w.en),
+        target: t,
+        chips: ([...t]..shuffle(rnd)),
+        speak: w.en,
+        hint: 'spell',
+        cardId: w.id,
+        topic: topic);
+  }
+
+  bool canPicSentence(Word w) =>
+      hasPic(w) &&
+      w.ex.isNotEmpty &&
+      w.ex.toLowerCase().contains(w.en.toLowerCase());
+
+  Exercise picSentence(Word w, String topic) {
+    final others = _pick<Sentence>(sentPool, 3,
+        (x) => !x.en.toLowerCase().contains(w.en.toLowerCase()));
+    final opts = [w.ex, ...others.map((e) => e.en)]..shuffle(rnd);
+    return Exercise(ExType.mcq,
+        prompt: 'أي جملة تناسب هذه الصورة؟',
+        pic: Pics.of(w.en),
+        options: opts,
+        answer: opts.indexOf(w.ex),
+        cardId: w.id,
+        topic: topic);
+  }
+
+  /// Picture practice: a mix of the picture exercise types.
+  List<Exercise> pictureSet(List<Word> words, int n, String topic) {
+    final ws = words.where(hasPic).toList()..shuffle(rnd);
+    final out = <Exercise>[];
+    var i = 0;
+    for (final w in ws) {
+      if (out.length >= n) break;
+      switch (i % 4) {
+        case 0:
+          out.add(picToWord(w, topic));
+        case 1:
+          out.add(wordToPic(w, topic));
+        case 2:
+          out.add(canSpell(w) ? spellWord(w, topic) : picToWord(w, topic));
+        default:
+          out.add(canPicSentence(w) ? picSentence(w, topic) : wordToPic(w, topic));
+      }
+      i++;
+    }
+    return out;
+  }
+
+  /// Spelling practice from letters (works with or without a picture).
+  List<Exercise> spellSet(List<Word> words, int n, String topic) {
+    final ws = words.where(canSpell).toList()..shuffle(rnd);
+    return [for (final w in ws.take(n)) spellWord(w, topic)];
+  }
+
   /// Build the practice set for a lesson. Intro cards are added by the UI.
   List<Exercise> forLesson(Lesson l, String topic) {
     final out = <Exercise>[];
@@ -171,6 +287,15 @@ class ExerciseFactory {
         for (final w in ws.take(3)) {
           out.add(listenWord(w, topic));
         }
+        final pw = ws.where(hasPic).toList();
+        for (final w in pw.take(2)) {
+          out.add(picToWord(w, topic));
+        }
+        if (pw.length > 2) out.add(wordToPic(pw[2], topic));
+        final sp = pw.where(canSpell).toList();
+        if (sp.isNotEmpty) out.add(spellWord(sp.first, topic));
+        final ps = pw.where(canPicSentence).toList();
+        if (ps.isNotEmpty) out.add(picSentence(ps.first, topic));
       case LessonType.grammar:
         for (final q in l.qs) {
           out.add(fromQ(q, topic));

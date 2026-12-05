@@ -1,7 +1,7 @@
 name: english_zero
 description: "A new Flutter project."
 publish_to: 'none'
-version: 0.2.0+2002
+version: 0.3.0+3000
 
 environment:
   sdk: ^3.14.0
@@ -33,3 +33,7 @@ flutter:
   assets:
     - assets/content/
     - assets/dict.tsv
+    - assets/emoji.json
+    - assets/dialogues.json
+    - assets/prep.json
+    - assets/grammar_extra.json

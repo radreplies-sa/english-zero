@@ -8,11 +8,16 @@ import 'ui/home.dart';
 import 'ui/onboarding.dart';
 import 'ui/profile.dart';
 import 'ui/review.dart';
+import 'ui/practice.dart';
+import 'ui/exam_prep.dart';
+import 'ui/invite.dart';
+import 'core/extra.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final db = await AppDb.open();
   final repo = await ContentRepo.load();
+  await loadPics();
   runApp(ProviderScope(
     overrides: [dbProvider.overrideWithValue(db), contentProvider.overrideWithValue(repo)],
     child: const EnglishApp(),
@@ -31,7 +36,10 @@ class _EnglishAppState extends ConsumerState<EnglishApp> {
   @override
   void initState() {
     super.initState();
-    ref.read(appProvider.notifier).refresh().then((_) => setState(() => ready = true));
+    ref.read(appProvider.notifier).refresh().then((_) {
+      ref.read(speechProvider).baseRate = ref.read(appProvider).ttsRate;
+      setState(() => ready = true);
+    });
   }
 
   @override
@@ -76,9 +84,24 @@ class _ShellState extends ConsumerState<Shell> {
   @override
   Widget build(BuildContext context) {
     final due = ref.watch(appProvider).due;
-    const pages = [HomeTab(), ReviewTab(), DictionaryTab(), ProfileTab()];
+    const pages = [HomeTab(), ReviewTab(), PracticeTab(), ExamPrepTab(), ProfileTab()];
     return Scaffold(
-      appBar: AppBar(title: const Text('English من الصفر')),
+      appBar: AppBar(title: const Text('English من الصفر'), actions: [
+        IconButton(
+            tooltip: 'القاموس',
+            icon: const Icon(Icons.translate),
+            onPressed: () => Navigator.push(
+                context,
+                MaterialPageRoute(
+                    builder: (_) => Scaffold(
+                        appBar: AppBar(title: const Text('القاموس')),
+                        body: const DictionaryTab())))),
+        IconButton(
+            tooltip: 'شارك التطبيق',
+            icon: const Icon(Icons.share),
+            onPressed: () => Navigator.push(
+                context, MaterialPageRoute(builder: (_) => const InvitePage()))),
+      ]),
       body: IndexedStack(index: tab, children: pages),
       bottomNavigationBar: NavigationBar(
         selectedIndex: tab,
@@ -91,7 +114,8 @@ class _ShellState extends ConsumerState<Shell> {
           NavigationDestination(
               icon: Badge(isLabelVisible: due > 0, label: Text('$due'), child: const Icon(Icons.replay)),
               label: 'مراجعة'),
-          const NavigationDestination(icon: Icon(Icons.translate), label: 'القاموس'),
+          const NavigationDestination(icon: Icon(Icons.extension), label: 'تدريب'),
+          const NavigationDestination(icon: Icon(Icons.school), label: 'IELTS'),
           const NavigationDestination(icon: Icon(Icons.person), label: 'ملفي'),
         ],
       ),

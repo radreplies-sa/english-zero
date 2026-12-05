@@ -55,7 +55,7 @@ class _ExerciseViewState extends ConsumerState<ExerciseView> {
     super.dispose();
   }
 
-  void _say([double rate = 0.42]) {
+  void _say([double? rate]) {
     if (ex.speak != null) ref.read(speechProvider).speak(ex.speak!, rate: rate);
   }
 
@@ -142,7 +142,7 @@ class _ExerciseViewState extends ConsumerState<ExerciseView> {
       case ExType.fill:
         ans = ex.options[ex.answer];
       case ExType.build:
-        ans = ex.target.join(' ');
+        ans = ex.target.join(ex.hint == 'spell' ? '' : ' ');
       case ExType.listenType:
         ans = ex.text ?? '';
       default:
@@ -170,6 +170,37 @@ class _ExerciseViewState extends ConsumerState<ExerciseView> {
     );
   }
 
+  Widget _picHeader() => Container(
+        margin: const EdgeInsets.only(bottom: 14),
+        padding: const EdgeInsets.symmetric(vertical: 18),
+        decoration: BoxDecoration(
+            color: Theme.of(context).colorScheme.surfaceContainerHighest,
+            borderRadius: BorderRadius.circular(18)),
+        child: Center(child: Text(ex.pic!, style: const TextStyle(fontSize: 96))),
+      );
+
+  Widget _picOption(int i) {
+    final cs = Theme.of(context).colorScheme;
+    final isSel = sel == i;
+    Color? bg;
+    if (checked) {
+      if (i == ex.answer) {
+        bg = Colors.green.withValues(alpha: 0.25);
+      } else if (isSel) {
+        bg = Colors.red.withValues(alpha: 0.25);
+      }
+    } else if (isSel) {
+      bg = cs.primaryContainer;
+    }
+    return OutlinedButton(
+      style: OutlinedButton.styleFrom(backgroundColor: bg),
+      onPressed: checked ? null : () => setState(() => sel = i),
+      child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(ex.options[i], style: const TextStyle(fontSize: 64))),
+    );
+  }
+
   Widget _speakBtn() => IconButton.filledTonal(
       iconSize: 30,
       onPressed: _say,
@@ -181,6 +212,7 @@ class _ExerciseViewState extends ConsumerState<ExerciseView> {
       case ExType.mcq:
       case ExType.fill:
         return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          if (ex.pic != null) _picHeader(),
           if (ex.text != null)
             Container(
               padding: const EdgeInsets.all(16),
@@ -198,7 +230,16 @@ class _ExerciseViewState extends ConsumerState<ExerciseView> {
                 )),
               ]),
             ),
-          for (var i = 0; i < ex.options.length; i++) _option(context, i),
+          if (ex.grid)
+            GridView.count(
+                crossAxisCount: 2,
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                mainAxisSpacing: 12,
+                crossAxisSpacing: 12,
+                children: [for (var i = 0; i < ex.options.length; i++) _picOption(i)])
+          else
+            for (var i = 0; i < ex.options.length; i++) _option(context, i),
         ]);
       case ExType.listenType:
         return Column(children: [
@@ -211,7 +252,7 @@ class _ExerciseViewState extends ConsumerState<ExerciseView> {
             IconButton.filledTonal(
                 iconSize: 30,
                 tooltip: 'أبطأ',
-                onPressed: () => _say(0.25),
+                onPressed: () => _say(0.2),
                 icon: const Icon(Icons.slow_motion_video_rounded)),
           ]),
           const SizedBox(height: 16),
@@ -235,6 +276,7 @@ class _ExerciseViewState extends ConsumerState<ExerciseView> {
       case ExType.build:
         final isAr = ex.hint == 'ar';
         return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          if (ex.pic != null) _picHeader(),
           Container(
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(

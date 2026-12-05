@@ -23,6 +23,29 @@ class SettingsPage extends ConsumerWidget {
           ]),
         ),
         const Divider(),
+        const ListTile(
+            title: Text('سرعة النطق'),
+            subtitle: Text('كلما كان الرقم أقل كان الصوت أبطأ وأوضح')),
+        RadioGroup<String>(
+          groupValue: app.ttsRate <= 0.25 ? '0.22' : (app.ttsRate <= 0.4 ? '0.34' : '0.5'),
+          onChanged: (v) async {
+            final r = double.tryParse(v ?? '') ?? 0.34;
+            ref.read(speechProvider).baseRate = r;
+            await n.setKv('tts', '$r');
+            ref.read(speechProvider).speak('Hello, how are you today?');
+          },
+          child: const Column(children: [
+            RadioListTile<String>(title: Text('بطيء جداً'), value: '0.22'),
+            RadioListTile<String>(title: Text('بطيء وواضح (الافتراضي)'), value: '0.34'),
+            RadioListTile<String>(title: Text('عادي'), value: '0.5'),
+          ]),
+        ),
+        const Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16),
+            child: Text(
+                'جودة الصوت تعتمد على محرك الصوت في هاتفك. للحصول على صوت أوضح: إعدادات الهاتف > اللغة > تحويل النص إلى كلام > Google > ثبّت بيانات صوت English (US) لتعمل دون إنترنت.',
+                style: TextStyle(fontSize: 13))),
+        const Divider(),
         ListTile(
             title: const Text('الهدف اليومي'),
             subtitle: Text('${app.goal} نقطة خبرة'),

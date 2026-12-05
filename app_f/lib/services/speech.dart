@@ -5,6 +5,8 @@ class SpeechService {
   final FlutterTts _tts = FlutterTts();
   final SpeechToText _stt = SpeechToText();
   bool _ttsReady = false;
+  /// Base speaking speed (slow and clear by default). 0.2 very slow, 0.36 slow, 0.5 normal.
+  double baseRate = 0.34;
   bool sttAvailable = false;
   bool _sttInit = false;
 
@@ -12,16 +14,16 @@ class SpeechService {
     if (_ttsReady) return;
     try {
       await _tts.setLanguage('en-US');
-      await _tts.setSpeechRate(0.42);
+      await _tts.setSpeechRate(baseRate);
       await _tts.setPitch(1.0);
     } catch (_) {}
     _ttsReady = true;
   }
 
-  Future<void> speak(String text, {double rate = 0.42}) async {
+  Future<void> speak(String text, {double? rate}) async {
     try {
       await _initTts();
-      await _tts.setSpeechRate(rate);
+      await _tts.setSpeechRate(rate ?? baseRate);
       await _tts.stop();
       await _tts.speak(text);
     } catch (_) {}

@@ -24,6 +24,7 @@ class AppData {
   int get goal => int.tryParse(kv['goal'] ?? '') ?? 50;
   int get startIndex => int.tryParse(kv['start'] ?? '') ?? 0;
   String get theme => kv['theme'] ?? 'system';
+  double get ttsRate => double.tryParse(kv['tts'] ?? '') ?? 0.34;
   bool get remind => kv['remind'] == '1';
   int get remindHour => int.tryParse(kv['rh'] ?? '') ?? 20;
   int get remindMin => int.tryParse(kv['rm'] ?? '') ?? 0;
