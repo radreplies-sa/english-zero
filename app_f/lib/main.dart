@@ -30,7 +30,7 @@ Future<void> main() async {
                     child: Text(
                         'تعذر تشغيل التطبيق. أعد تشغيله، وإن تكرر ذلك فأعد تثبيته (تقدمك محفوظ على الجهاز ما لم تحذف بيانات التطبيق).',
                         textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 18))))));
+                        style: TextStyle(fontSize: 18)))))));
     return;
   }
   runApp(ProviderScope(
