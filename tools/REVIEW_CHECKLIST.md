@@ -111,3 +111,7 @@ Legend: DONE / NOT REAL / OPEN (v0.4)
 - docs/index.html version text 0.2.0: DONE (0.4.5)
 ## v0.4.6
 - Welcome glow on every launch (sadaqa jariya note, fade in, soft pulse, fade out after about 6.5 s, ignores touches): DONE
+
+## v0.4.7
+- Dictionary typography cleanup: removed stray space before Arabic comma/semicolon in 7,693 glosses (plus 73 hand-written override glosses, same fix, meanings untouched); verified typography-only diff, all other columns byte-identical: DONE
+- Checked Gemini's duplicate-merge and notes-column claims against dict.tsv: no exact duplicates exist (1,732 repeated words are legit homograph entries with different POS/gloss, kept); 27 Latin parenthetical notes are intentional hand-written overrides, kept: DONE
