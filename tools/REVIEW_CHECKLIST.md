@@ -1,4 +1,4 @@
-# Review checklist (Gemini reviews #1-#5), status as of v0.4.1 build
+# Review checklist (Gemini reviews #1-#5), status as of v0.4.2 build
 Legend: DONE / NOT REAL / OPEN (v0.4)
 
 ## #1 gap list
@@ -76,3 +76,8 @@ Legend: DONE / NOT REAL / OPEN (v0.4)
 - Visual path map between units and levels: OPEN
 - _picOption ex.answer guard: NOT REAL (it only compares i == ex.answer, no indexing)
 - _intro with empty introWords: DONE (guard added, skips to the exercises)
+## #8 (CI/test/service files)
+- content_repo null-safe reads of w/s/q/h: DONE (v0.4.2)
+- reminders hour/minute clamp: DONE (v0.4.2)
+- shots_test: label taps already check the label exists first (NOT REAL); font file existence check: DONE; dictionary is an AppBar button (test only taps labels that exist)
+- build.yml pushes APK on each main push: kept as is. The download link depends on it and a change could break the Pages link; history growth accepted for now.

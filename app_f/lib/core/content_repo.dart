@@ -22,19 +22,19 @@ class ContentRepo {
         switch (l['t']) {
           case 'vocab':
             lessons.add(Lesson(id, l['n'], LessonType.vocab,
-                words: [for (final w in l['w']) Word.fromJson(w)]));
+                words: [for (final w in (l['w'] as List? ?? const [])) Word.fromJson(w)]));
           case 'grammar':
             lessons.add(Lesson(id, l['n'], LessonType.grammar,
-                html: l['h'], qs: [for (final q in l['q']) Q.fromJson(q)]));
+                html: (l['h'] as String?) ?? '', qs: [for (final q in (l['q'] as List? ?? const [])) Q.fromJson(q)]));
           case 'sentences':
             lessons.add(Lesson(id, l['n'], LessonType.sentences,
-                sents: [for (final s in l['s']) Sentence.fromJson(s)]));
+                sents: [for (final s in (l['s'] as List? ?? const [])) Sentence.fromJson(s)]));
           case 'listen':
             lessons.add(Lesson(id, l['n'], LessonType.listen,
-                sents: [for (final s in l['s']) Sentence.fromJson(s)]));
+                sents: [for (final s in (l['s'] as List? ?? const [])) Sentence.fromJson(s)]));
           case 'speak':
             lessons.add(Lesson(id, l['n'], LessonType.speak,
-                sents: [for (final s in l['s']) Sentence.fromJson(s)]));
+                sents: [for (final s in (l['s'] as List? ?? const [])) Sentence.fromJson(s)]));
         }
       }
       units.add(Unit(u['id'], u['title'], u['icon'], u['kind'], code, lessons));

@@ -15,6 +15,7 @@ import 'package:english_zero/state.dart';
 Future<void> font(String fam, List<String> files) async {
   final l = FontLoader(fam);
   for (final f in files) {
+    if (!File(f).existsSync()) continue;
     l.addFont(Future.value(ByteData.view(Uint8List.fromList(File(f).readAsBytesSync()).buffer)));
   }
   await l.load();

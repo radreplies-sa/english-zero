@@ -35,7 +35,9 @@ class ReminderService {
     }
   }
 
-  Future<void> schedule(int hour, int minute) async {
+  Future<void> schedule(int hourIn, int minuteIn) async {
+    final hour = hourIn.clamp(0, 23);
+    final minute = minuteIn.clamp(0, 59);
     await init();
     if (!_init) return;
     try {
