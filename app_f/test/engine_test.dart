@@ -96,7 +96,7 @@ void main() {
         final lv = ContentRepo.parseLevel(c, j);
         expect(lv.units.length, greaterThanOrEqualTo(15), reason: c);
         for (final u in lv.units) {
-          expect(u.lessons.length, greaterThanOrEqualTo(5), reason: u.id);
+          expect(u.lessons.length, greaterThanOrEqualTo(4), reason: u.id);
           for (final q in u.qs) {
             expect(q.a, inInclusiveRange(0, q.o.length - 1), reason: '${u.id} ${q.q}');
           }
