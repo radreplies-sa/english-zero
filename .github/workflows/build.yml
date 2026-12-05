@@ -25,6 +25,9 @@ jobs:
         run: |
           echo "${{ secrets.KEYSTORE_B64 }}" | base64 -d > app_f/android/app/upload.jks
           printf '%s' "${{ secrets.KEY_PROPERTIES }}" > app_f/android/key.properties
+      - name: Raise Gradle memory for the CI runner (7 GB RAM)
+        run: |
+          sed -i 's/org.gradle.jvmargs=.*/org.gradle.jvmargs=-Xmx3g -XX:MaxMetaspaceSize=1g/; s/kotlin.daemon.jvmargs=.*/kotlin.daemon.jvmargs=-Xmx2g/; s/kotlin.compiler.execution.strategy=.*/kotlin.compiler.execution.strategy=daemon/' app_f/android/gradle.properties
       - name: Build release APK
         run: |
           cd app_f
