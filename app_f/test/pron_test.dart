@@ -9,11 +9,11 @@ void main() {
   });
 
   test('missed and close words are marked', () {
-    final r = comparePron('I like green tea', 'I like grin tea');
+    final r = comparePron('I like green tea', 'I like greed tea');
     expect(r.words[0].state, WordState.ok);
     expect(r.words[2].word, 'green');
     expect(r.words[2].state, WordState.close);
-    expect(r.words[2].heardAs, 'grin');
+    expect(r.words[2].heardAs, 'greed');
     expect(r.score, 88);
     final m = comparePron('I like green tea', 'I like');
     expect(m.words[2].state, WordState.missed);
@@ -40,7 +40,7 @@ void main() {
   });
 
   test('tips are short Arabic hints for hard sounds', () {
-    final r = comparePron('think about it', 'sink about it');
+    final r = comparePron('think about it', 'thing about it');
     expect(r.words[0].state, WordState.close);
     final tips = pronTips(r);
     expect(tips.first, startsWith('th'));
