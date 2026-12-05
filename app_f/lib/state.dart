@@ -22,7 +22,8 @@ class AppData {
   const AppData(this.kv, this.stars, this.xpDay, this.badges, this.due);
 
   bool get onboarded => kv['onboarded'] == '1';
-  int get goal => int.tryParse(kv['goal'] ?? '') ?? 50;
+  /// Daily XP target, always derived from the study-time goal (3 XP per minute).
+  int get goal => goalMinutes * 3;
   int get startIndex => int.tryParse(kv['start'] ?? '') ?? 0;
   String get theme => kv['theme'] ?? 'system';
   double get ttsRate => double.tryParse(kv['tts'] ?? '') ?? 0.34;
@@ -76,7 +77,10 @@ class AppNotifier extends Notifier<AppData> {
   /// Daily reminder plus the one-time evening nudge. Safe to call often.
   Future<void> rearmReminders() async {
     final r = ref.read(reminderProvider);
-    if (!state.remind) return;
+    if (!state.remind) {
+      await r.cancel();
+      return;
+    }
     await r.schedule(state.remindHour, state.remindMin, goalMinutes: state.goalMinutes);
     final nm = nudgeMinuteOfDay(state.remindHour, state.remindMin);
     if (nm != null) {

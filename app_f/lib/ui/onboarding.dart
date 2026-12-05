@@ -51,7 +51,6 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
     final n = ref.read(appProvider.notifier);
     await n.setKv('start', '${_startIndex(levelChoice)}');
     await n.setKv('mg', '$goal');
-    await n.setKv('goal', '${goal * 3}'); // XP goal follows the minutes goal
     await n.setKv('rh', '${time.hour}');
     await n.setKv('rm', '${time.minute}');
     await n.setKv('remind', remind ? '1' : '0');

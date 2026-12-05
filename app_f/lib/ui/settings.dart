@@ -48,18 +48,8 @@ class SettingsPage extends ConsumerWidget {
                 style: TextStyle(fontSize: 13))),
         const Divider(),
         ListTile(
-            title: const Text('الهدف اليومي'),
-            subtitle: const Text('هدف ثانوي للنقاط (الهدف الرئيسي بالدقائق)'),
-            trailing: DropdownButton<int>(
-              value: [20, 50, 100, 150].contains(app.goal) ? app.goal : 50,
-              items: const [
-                DropdownMenuItem(value: 20, child: Text('20 (خفيف)')),
-                DropdownMenuItem(value: 50, child: Text('50 (عادي)')),
-                DropdownMenuItem(value: 100, child: Text('100 (جاد)')),
-                DropdownMenuItem(value: 150, child: Text('150 (مكثف)')),
-              ],
-              onChanged: (v) => n.setKv('goal', '${v ?? 50}'),
-            )),
+            title: const Text('نقاط اليوم المستهدفة'),
+            subtitle: Text('${app.goal} نقطة، تُحسب تلقائياً من هدف الدقائق')),
         ListTile(
             title: const Text('هدف الدراسة اليومي بالدقائق'),
             subtitle: Text('${app.goalMinutes} دقيقة فعلية يومياً${app.intensive ? ' (مكثف)' : ''}'),
