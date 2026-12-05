@@ -51,6 +51,6 @@ jobs:
       - name: Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v0.3.0
-          name: English Zero 0.3.0
+          tag_name: v0.3.1
+          name: English Zero 0.3.1
           files: app_f/build/app/outputs/flutter-apk/app-release.apk
