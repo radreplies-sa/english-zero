@@ -50,6 +50,7 @@ void main() {
       expect(streakFromDays({10, 9, 8, 5}, 10), 3);
       expect(streakFromDays({9, 8}, 10), 2);
       expect(streakFromDays({7}, 10), 0);
+      expect(streakFromDays({10, 9, 7, 6}, 10), 4); // one free missed day
     });
   });
   group('speaking score', () {
@@ -84,6 +85,8 @@ void main() {
     });
     test('normEn ignores case and punctuation', () {
       expect(normEn("Hello,  World!"), 'hello world');
+      expect(normEn("I don't know"), normEn('I do not know'));
+      expect(normEn('She\u2019s here'), normEn('she is here'));
     });
   });
   group('content files', () {

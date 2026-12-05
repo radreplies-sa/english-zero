@@ -42,8 +42,26 @@ class Pics {
   static String? of(String en) => map[en.toLowerCase()];
 }
 
-String normEn(String s) => s
-    .toLowerCase()
+const _contractions = {
+  "don't": 'do not', "doesn't": 'does not', "didn't": 'did not', "can't": 'cannot',
+  "won't": 'will not', "isn't": 'is not', "aren't": 'are not', "wasn't": 'was not',
+  "weren't": 'were not', "haven't": 'have not', "hasn't": 'has not', "hadn't": 'had not',
+  "wouldn't": 'would not', "shouldn't": 'should not', "couldn't": 'could not',
+  "i'm": 'i am', "you're": 'you are', "we're": 'we are', "they're": 'they are',
+  "he's": 'he is', "she's": 'she is', "it's": 'it is', "that's": 'that is',
+  "there's": 'there is', "i've": 'i have', "you've": 'you have', "we've": 'we have',
+  "they've": 'they have', "i'll": 'i will', "you'll": 'you will', "we'll": 'we will',
+  "they'll": 'they will', "i'd": 'i would', "let's": 'let us', "what's": 'what is',
+};
+
+/// Case, punctuation, spacing and contraction tolerant form for answer checks.
+String normEn(String s) {
+  var t = s.toLowerCase().replaceAll('\u2019', "'").replaceAll('\u2018', "'");
+  t = t.replaceAllMapped(RegExp(r"[a-z]+'[a-z]+"), (m) => _contractions[m[0]] ?? m[0]!);
+  return _normBase(t);
+}
+
+String _normBase(String s) => s
     .replaceAll(RegExp(r"[^a-z0-9' ]"), ' ')
     .replaceAll(RegExp(r'\s+'), ' ')
     .trim();

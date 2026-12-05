@@ -47,9 +47,17 @@ int levelFromXp(int xp) {
 int streakFromDays(Set<int> days, int today) {
   var d = days.contains(today) ? today : today - 1;
   var n = 0;
-  while (days.contains(d)) {
-    n++;
-    d--;
+  var freezeUsed = false; // one free missed day keeps the streak alive
+  while (true) {
+    if (days.contains(d)) {
+      n++;
+      d--;
+    } else if (!freezeUsed && n > 0 && days.contains(d - 1)) {
+      freezeUsed = true;
+      d--;
+    } else {
+      break;
+    }
   }
   return n;
 }
