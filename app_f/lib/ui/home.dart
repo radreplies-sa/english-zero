@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import '../core/exercises.dart';
 import '../core/models.dart';
+import '../core/study_goal.dart';
+import 'review.dart';
 import '../state.dart';
 import 'lesson_runner.dart';
 
@@ -22,6 +24,7 @@ class HomeTab extends ConsumerWidget {
     final cs = Theme.of(context).colorScheme;
     final items = <Widget>[];
     items.add(_header(context, app));
+    items.add(_sessionCard(context, ref, app));
     var idx = 0;
     for (final lv in repo.all) {
       items.add(Padding(
@@ -75,6 +78,123 @@ class HomeTab extends ConsumerWidget {
     }
     items.add(const SizedBox(height: 40));
     return ListView(children: items);
+  }
+
+  /// The next lesson or unit test that is unlocked and not finished, or null.
+  RunConfig? _nextStep(WidgetRef ref) {
+    final n = ref.read(appProvider.notifier);
+    final repo = ref.read(contentProvider);
+    final units = n.orderedUnits;
+    for (var i = 0; i < units.length; i++) {
+      final u = units[i];
+      if (!n.unitUnlocked(i) || n.unitPassed(u)) continue;
+      final lv = repo.levels[u.level]!;
+      final fac = ExerciseFactory(lv.words, lv.sents);
+      for (final l in u.lessons) {
+        if (n.lessonDone(l)) continue;
+        return RunConfig(
+            id: l.id,
+            title: l.name,
+            unitId: u.id,
+            kind: RunKind.lesson,
+            introWords: l.type == LessonType.vocab ? l.words : const [],
+            html: l.type == LessonType.grammar ? l.html : '',
+            exercises: fac.forLesson(l, u.id));
+      }
+      return RunConfig(
+          id: u.testId,
+          title: 'اختبار: ${u.title}',
+          unitId: u.id,
+          kind: RunKind.test,
+          exercises: fac.forUnitTest(u));
+    }
+    return null;
+  }
+
+  Future<void> _session(BuildContext c, WidgetRef ref) async {
+    final n = ref.read(appProvider.notifier);
+    await n.refresh();
+    if (!c.mounted) return;
+    if (ref.read(appProvider).due > 0) {
+      await Navigator.push(
+          c,
+          MaterialPageRoute(
+              builder: (_) => Scaffold(
+                  appBar: AppBar(title: const Text('مراجعة اليوم')), body: const ReviewTab())));
+      await n.refresh();
+    }
+    var steps = 0;
+    while (c.mounted && steps < 12) {
+      final app = ref.read(appProvider);
+      if (remainingMinutes(app.goalMinutes, app.secondsToday) == 0) break;
+      final cfg = _nextStep(ref);
+      if (cfg == null) break;
+      final before = ref.read(appProvider).stars[cfg.id] ?? 0;
+      await Navigator.push(c, MaterialPageRoute(builder: (_) => LessonRunner(cfg)));
+      await n.refresh();
+      steps++;
+      if (!c.mounted) return;
+      final after = ref.read(appProvider);
+      if ((after.stars[cfg.id] ?? 0) <= before) break; // left early or did not pass
+      final left = remainingMinutes(after.goalMinutes, after.secondsToday);
+      if (left == 0) break;
+      final go = await showDialog<bool>(
+          context: c,
+          builder: (_) => AlertDialog(
+                title: const Text('أحسنت!'),
+                content: Text('بقي نحو $left دقيقة على هدف اليوم. نكمل بالدرس التالي؟'),
+                actions: [
+                  TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('كفاية اليوم')),
+                  FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('نكمل')),
+                ],
+              ));
+      if (go != true) break;
+    }
+    await n.refresh();
+    if (c.mounted && ref.read(appProvider).goalDone) {
+      ScaffoldMessenger.of(c).showSnackBar(const SnackBar(content: Text('🎉 أكملت هدف اليوم. بارك الله فيك!')));
+    }
+  }
+
+  Widget _sessionCard(BuildContext context, WidgetRef ref, AppData app) {
+    final cs = Theme.of(context).colorScheme;
+    final mins = app.secondsToday ~/ 60;
+    final left = remainingMinutes(app.goalMinutes, app.secondsToday);
+    return Container(
+      margin: const EdgeInsets.fromLTRB(14, 0, 14, 4),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(color: cs.primaryContainer, borderRadius: BorderRadius.circular(18)),
+      child: Row(children: [
+        SizedBox(
+            width: 64,
+            height: 64,
+            child: Stack(alignment: Alignment.center, children: [
+              CircularProgressIndicator(
+                  value: goalProgress(app.goalMinutes, app.secondsToday),
+                  strokeWidth: 7,
+                  backgroundColor: cs.surface),
+              Text(app.goalDone ? '✓' : '$mins',
+                  style: TextStyle(fontWeight: FontWeight.w800, fontSize: 18, color: cs.onPrimaryContainer)),
+            ])),
+        const SizedBox(width: 14),
+        Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(app.goalDone ? 'أكملت هدف اليوم' : 'جلسة اليوم',
+              style: TextStyle(fontWeight: FontWeight.w800, fontSize: 17, color: cs.onPrimaryContainer)),
+          const SizedBox(height: 2),
+          Text(
+              app.goalDone
+                  ? '${app.goalMinutes} دقيقة من ${app.goalMinutes}. يمكنك المتابعة متى شئت.'
+                  : 'هدفك ${app.goalMinutes} دقيقة، المتبقي نحو $left. مراجعة ثم دروس بالترتيب.',
+              style: TextStyle(fontSize: 13, height: 1.4, color: cs.onPrimaryContainer)),
+          const SizedBox(height: 8),
+          FilledButton.icon(
+              onPressed: () => _session(context, ref),
+              icon: const Icon(Icons.play_arrow),
+              label: Text(app.goalDone ? 'جلسة إضافية' : 'ابدأ جلسة اليوم')),
+        ])),
+      ]),
+    );
   }
 
   Widget _header(BuildContext context, AppData app) {

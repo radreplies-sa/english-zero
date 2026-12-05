@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import '../core/study_goal.dart';
 import '../state.dart';
 
 class SettingsPage extends ConsumerWidget {
@@ -59,6 +60,29 @@ class SettingsPage extends ConsumerWidget {
               ],
               onChanged: (v) => n.setKv('goal', '${v ?? 50}'),
             )),
+        ListTile(
+            title: const Text('هدف الدراسة اليومي بالدقائق'),
+            subtitle: Text('${app.goalMinutes} دقيقة فعلية يومياً'),
+            trailing: DropdownButton<int>(
+              value: minuteGoals.contains(app.minutesGoal) ? app.minutesGoal : 20,
+              items: [
+                for (final m in minuteGoals)
+                  DropdownMenuItem(value: m, child: Text(m == 60 ? 'ساعة' : '$m دقيقة')),
+              ],
+              onChanged: (v) async {
+                await n.setKv('mg', '${v ?? 20}');
+                await n.rearmReminders();
+              },
+            )),
+        SwitchListTile(
+          title: const Text('وضع مكثف'),
+          subtitle: const Text('يرفع هدفك بمقدار النصف (مثلاً 20 دقيقة تصبح 30)'),
+          value: app.intensive,
+          onChanged: (v) async {
+            await n.setKv('intensive', v ? '1' : '0');
+            await n.rearmReminders();
+          },
+        ),
         SwitchListTile(
           title: const Text('تذكير يومي'),
           subtitle: Text(
@@ -68,11 +92,11 @@ class SettingsPage extends ConsumerWidget {
             final r = ref.read(reminderProvider);
             if (v) {
               await r.requestPermission();
-              await r.schedule(app.remindHour, app.remindMin);
             } else {
               await r.cancel();
             }
             await n.setKv('remind', v ? '1' : '0');
+            if (v) await n.rearmReminders();
           },
         ),
         ListTile(
@@ -85,7 +109,7 @@ class SettingsPage extends ConsumerWidget {
             if (t != null) {
               await n.setKv('rh', '${t.hour}');
               await n.setKv('rm', '${t.minute}');
-              if (app.remind) await ref.read(reminderProvider).schedule(t.hour, t.minute);
+              await n.rearmReminders();
               if (context.mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(SnackBar(
                     content: Text('تم حفظ وقت التذكير: ${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}')));
@@ -93,6 +117,15 @@ class SettingsPage extends ConsumerWidget {
             }
           },
         ),
+        const Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+            child: Text(
+                'عن التذكيرات: يصلك تذكير يومي في الوقت الذي تختاره، وتنبيه مسائي بعده بساعتين إن لم يكتمل هدفك. '
+                'المدة تُحسب من وقت استخدامك الفعلي للتطبيق ويبقى كل شيء على جهازك دون تتبع. '
+                'على أندرويد 13 وما بعده يجب السماح بالإشعارات عند الطلب. وبعض الهواتف توفّر البطارية فتؤخر الإشعارات أو توقفها: '
+                'إن لم تصلك فاستثنِ التطبيق من توفير البطارية في إعدادات الهاتف. '
+                'يُجدَّد التنبيه كلما فتحت التطبيق، فإن لم تفتحه أيام فقد لا يصلك سوى تنبيه واحد.',
+                style: TextStyle(fontSize: 13, height: 1.5))),
         const Divider(),
         ListTile(
             leading: const Icon(Icons.info_outline),

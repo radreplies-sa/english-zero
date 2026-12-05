@@ -11,7 +11,7 @@ class WelcomeGlow extends StatefulWidget {
 
 class _WelcomeGlowState extends State<WelcomeGlow> with SingleTickerProviderStateMixin {
   late final AnimationController c =
-      AnimationController(vsync: this, duration: const Duration(milliseconds: 6500));
+      AnimationController(vsync: this, duration: const Duration(milliseconds: 4000));
   bool gone = false;
 
   @override
@@ -44,7 +44,7 @@ class _WelcomeGlowState extends State<WelcomeGlow> with SingleTickerProviderStat
         animation: c,
         builder: (context, _) {
           final t = c.value;
-          final pulse = 0.5 + 0.5 * sin(t * 2 * pi * 3); // three soft pulses
+          final pulse = 0.5 + 0.5 * sin(t * 2 * pi * 2); // two soft pulses
           final glow = 14 + 22 * pulse;
           return Align(
             alignment: const Alignment(0, -0.35),
@@ -73,7 +73,7 @@ class _WelcomeGlowState extends State<WelcomeGlow> with SingleTickerProviderStat
                             fontSize: 17, fontWeight: FontWeight.w700, color: cs.primary)),
                     const SizedBox(height: 12),
                     Text(
-                        'هذا التطبيق صدقة جارية عن صاحبه ووالدته.\nادعُ لها بالرحمة والمغفرة.',
+                        'هذا التطبيق صدقة جارية عن صاحبه وعن والدته.\nادعُ لها بالرحمة والمغفرة.',
                         textAlign: TextAlign.center,
                         style: TextStyle(fontSize: 18, height: 1.7, color: cs.onSurface)),
                   ]),

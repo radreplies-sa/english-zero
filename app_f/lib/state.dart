@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'core/content_repo.dart';
 import 'core/models.dart';
 import 'core/srs.dart';
+import 'core/study_goal.dart';
 import 'data/db.dart';
 import 'services/reminders.dart';
 import 'services/speech.dart';
@@ -28,6 +29,11 @@ class AppData {
   bool get remind => kv['remind'] == '1';
   int get remindHour => int.tryParse(kv['rh'] ?? '') ?? 20;
   int get remindMin => int.tryParse(kv['rm'] ?? '') ?? 0;
+  int get minutesGoal => int.tryParse(kv['mg'] ?? '') ?? 20;
+  bool get intensive => kv['intensive'] == '1';
+  int get goalMinutes => effectiveMinutes(minutesGoal, intensive);
+  int get secondsToday => int.tryParse(kv['sec${todayNum()}'] ?? '') ?? 0;
+  bool get goalDone => remainingMinutes(goalMinutes, secondsToday) == 0;
   int get totalXp => xpDay.values.fold(0, (a, b) => a + b);
   int get todayXp => xpDay[todayNum()] ?? 0;
   int get level => levelFromXp(totalXp);
@@ -55,6 +61,27 @@ class AppNotifier extends Notifier<AppData> {
   Future<void> setKv(String k, String v) async {
     await _db.setKv(k, v);
     await refresh();
+  }
+
+  /// Active study time (screen touched in the last minute, app open). Stored on the device only.
+  Future<void> addStudySeconds(int sec) async {
+    final k = 'sec${todayNum()}';
+    final v = '${(int.tryParse(state.kv[k] ?? '') ?? 0) + sec}';
+    await _db.setKv(k, v);
+    final wasDone = state.goalDone;
+    state = AppData({...state.kv, k: v}, state.stars, state.xpDay, state.badges, state.due);
+    if (!wasDone && state.goalDone) await rearmReminders();
+  }
+
+  /// Daily reminder plus the one-time evening nudge. Safe to call often.
+  Future<void> rearmReminders() async {
+    final r = ref.read(reminderProvider);
+    if (!state.remind) return;
+    await r.schedule(state.remindHour, state.remindMin, goalMinutes: state.goalMinutes);
+    final nm = nudgeMinuteOfDay(state.remindHour, state.remindMin);
+    if (nm != null) {
+      await r.scheduleNudge(nm, skipToday: state.goalDone, goalMinutes: state.goalMinutes);
+    }
   }
 
   /// All units in learning order.

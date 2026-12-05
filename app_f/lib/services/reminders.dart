@@ -35,21 +35,26 @@ class ReminderService {
     }
   }
 
-  Future<void> schedule(int hourIn, int minuteIn) async {
+  tz.TZDateTime _next(int minuteOfDay, {bool skipToday = false}) {
+    final now = tz.TZDateTime.now(tz.local);
+    var when = tz.TZDateTime(tz.local, now.year, now.month, now.day, minuteOfDay ~/ 60, minuteOfDay % 60);
+    if (skipToday || when.isBefore(now)) when = when.add(const Duration(days: 1));
+    return when;
+  }
+
+  /// Daily reminder (id 1), repeats every day.
+  Future<void> schedule(int hourIn, int minuteIn, {int goalMinutes = 20}) async {
     final hour = hourIn.clamp(0, 23);
     final minute = minuteIn.clamp(0, 59);
     await init();
     if (!_init) return;
     try {
-      await _p.cancelAll();
-      final now = tz.TZDateTime.now(tz.local);
-      var when = tz.TZDateTime(tz.local, now.year, now.month, now.day, hour, minute);
-      if (when.isBefore(now)) when = when.add(const Duration(days: 1));
+      await _p.cancel(id: 1);
       await _p.zonedSchedule(
         id: 1,
         title: 'English من الصفر',
-        body: 'حان وقت درس اليوم! 10 دقائق تكفي للحفاظ على سلسلتك 🔥',
-        scheduledDate: when,
+        body: 'حان وقت جلسة اليوم! هدفك $goalMinutes دقيقة 🔥',
+        scheduledDate: _next(hour * 60 + minute),
         notificationDetails: const NotificationDetails(
             android: AndroidNotificationDetails(
                 'daily', 'تذكير يومي',
@@ -62,10 +67,34 @@ class ReminderService {
     } catch (_) {}
   }
 
+  /// One-time evening nudge (id 2). The app re-arms it every time it opens: when today's
+  /// goal is already done it is set for tomorrow, so it never fires after a finished day.
+  Future<void> scheduleNudge(int minuteOfDay, {required bool skipToday, int goalMinutes = 20}) async {
+    await init();
+    if (!_init) return;
+    try {
+      await _p.cancel(id: 2);
+      await _p.zonedSchedule(
+        id: 2,
+        title: 'English من الصفر',
+        body: 'ما أكملت هدف اليوم ($goalMinutes دقيقة). جلسة قصيرة تحافظ على سلسلتك.',
+        scheduledDate: _next(minuteOfDay, skipToday: skipToday),
+        notificationDetails: const NotificationDetails(
+            android: AndroidNotificationDetails(
+                'nudge', 'تنبيه الهدف',
+                channelDescription: 'تنبيه مسائي إن لم يكتمل هدف اليوم',
+                importance: Importance.defaultImportance,
+                priority: Priority.defaultPriority)),
+        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      );
+    } catch (_) {}
+  }
+
   Future<void> cancel() async {
     await init();
     try {
-      await _p.cancelAll();
+      await _p.cancel(id: 1);
+      await _p.cancel(id: 2);
     } catch (_) {}
   }
 }

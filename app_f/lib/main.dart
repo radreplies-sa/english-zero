@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'core/content_repo.dart';
@@ -46,17 +47,43 @@ class EnglishApp extends ConsumerStatefulWidget {
   ConsumerState<EnglishApp> createState() => _EnglishAppState();
 }
 
-class _EnglishAppState extends ConsumerState<EnglishApp> {
+class _EnglishAppState extends ConsumerState<EnglishApp> with WidgetsBindingObserver {
   bool ready = false;
+  DateTime lastTouch = DateTime.fromMillisecondsSinceEpoch(0);
+  bool foreground = true;
+  Timer? clock;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    clock = Timer.periodic(const Duration(seconds: 15), (_) {
+      if (!ready || !foreground) return;
+      if (DateTime.now().difference(lastTouch).inSeconds < 60) {
+        ref.read(appProvider.notifier).addStudySeconds(15);
+      }
+    });
     ref.read(appProvider.notifier).refresh().then((_) {
       if (!mounted) return;
+      ref.read(appProvider.notifier).rearmReminders();
       ref.read(speechProvider).baseRate = ref.read(appProvider).ttsRate;
       setState(() => ready = true);
     });
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState st) {
+    foreground = st == AppLifecycleState.resumed;
+    if (foreground && ready) {
+      ref.read(appProvider.notifier).refresh().then((_) => ref.read(appProvider.notifier).rearmReminders());
+    }
+  }
+
+  @override
+  void dispose() {
+    clock?.cancel();
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
   }
 
   @override
@@ -84,7 +111,11 @@ class _EnglishAppState extends ConsumerState<EnglishApp> {
       supportedLocales: const [Locale('ar'), Locale('en')],
       builder: (c, child) => Directionality(
           textDirection: TextDirection.rtl,
-          child: Stack(children: [child!, const WelcomeGlow()])),
+          child: Listener(
+              behavior: HitTestBehavior.translucent,
+              onPointerDown: (_) => lastTouch = DateTime.now(),
+              onPointerMove: (_) => lastTouch = DateTime.now(),
+              child: Stack(children: [child!, const WelcomeGlow()]))),
       home: !ready
           ? const Scaffold(body: Center(child: CircularProgressIndicator()))
           : (app.onboarded ? const Shell() : const OnboardingPage()),

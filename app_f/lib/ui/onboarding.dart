@@ -57,7 +57,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
     if (remind) {
       final r = ref.read(reminderProvider);
       await r.requestPermission();
-      await r.schedule(time.hour, time.minute);
+      await n.rearmReminders();
     }
     await n.setKv('onboarded', '1');
   }
