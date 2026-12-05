@@ -89,7 +89,7 @@ class StudyPlanPage extends ConsumerWidget {
         Text('حسب المستوى', style: Theme.of(context).textTheme.titleLarge),
         const SizedBox(height: 10),
         for (final lv in repo.all)
-          bar('${lv.code} ${levelNamesAr[lv.code]}',
+          bar('${lv.code} ${levelNamesAr[lv.code] ?? ''}',
               [for (final u in lv.units) ...u.lessons].where(n.lessonDone).length,
               [for (final u in lv.units) ...u.lessons].length),
         const SizedBox(height: 8),

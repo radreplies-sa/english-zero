@@ -81,3 +81,8 @@ Legend: DONE / NOT REAL / OPEN (v0.4)
 - reminders hour/minute clamp: DONE (v0.4.2)
 - shots_test: label taps already check the label exists first (NOT REAL); font file existence check: DONE; dictionary is an AppBar button (test only taps labels that exist)
 - build.yml pushes APK on each main push: kept as is. The download link depends on it and a change could break the Pages link; history growth accepted for now.
+## #9 (home/review/profile/practice)
+- profile division guard: DONE (units empty guard; every level has 15+ units so it never happened)
+- review empty state buttons: NOT REAL (it already has "تدريب نقاط الضعف" and "تحديث")
+- levelNamesAr null-safe in home/study_plan: DONE; repo.levels[...]! in practice/home: NOT REAL (all six codes are always loaded)
+- current unit badge on the path: OPEN (optional)

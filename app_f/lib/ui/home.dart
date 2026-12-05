@@ -33,7 +33,7 @@ class HomeTab extends ConsumerWidget {
             child: Text(lv.code, style: TextStyle(color: cs.onPrimary, fontWeight: FontWeight.w800)),
           ),
           const SizedBox(width: 10),
-          Text(levelNamesAr[lv.code]!, style: Theme.of(context).textTheme.titleLarge),
+          Text((levelNamesAr[lv.code] ?? lv.code), style: Theme.of(context).textTheme.titleLarge),
           const Spacer(),
           Text('${lv.units.length} وحدة', style: TextStyle(color: cs.onSurface)),
         ]),

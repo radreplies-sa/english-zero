@@ -67,7 +67,7 @@ class ProfileTab extends ConsumerWidget {
             SizedBox(width: 36, child: Text(lv.code, style: const TextStyle(fontWeight: FontWeight.w800))),
             Expanded(
                 child: LinearProgressIndicator(
-                    value: lv.units.where((u) => (app.stars[u.testId] ?? 0) > 0).length / lv.units.length,
+                    value: lv.units.where((u) => (app.stars[u.testId] ?? 0) > 0).length / (lv.units.isEmpty ? 1 : lv.units.length),
                     minHeight: 8)),
             const SizedBox(width: 8),
             Text('${lv.units.where((u) => (app.stars[u.testId] ?? 0) > 0).length}/${lv.units.length}'),
