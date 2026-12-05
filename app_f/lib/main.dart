@@ -65,12 +65,17 @@ class _EnglishAppState extends ConsumerState<EnglishApp> with WidgetsBindingObse
         ref.read(appProvider.notifier).addStudySeconds(15);
       }
     });
-    ref.read(appProvider.notifier).refresh().then((_) {
+    () async {
+      try {
+        await ref.read(appProvider.notifier).refresh();
+      } catch (_) {} // start with defaults rather than a stuck spinner
       if (!mounted) return;
-      ref.read(appProvider.notifier).rearmReminders();
       ref.read(speechProvider).baseRate = ref.read(appProvider).ttsRate;
       setState(() => ready = true);
-    });
+      try {
+        await ref.read(appProvider.notifier).rearmReminders();
+      } catch (_) {}
+    }();
   }
 
   @override

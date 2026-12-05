@@ -72,7 +72,8 @@ class ReminderService {
 
   /// One-time evening nudge (id 2). The app re-arms it every time it opens: when today's
   /// goal is already done it is set for tomorrow, so it never fires after a finished day.
-  Future<void> scheduleNudge(int minuteOfDay, {required bool skipToday, int goalMinutes = 20}) async {
+  Future<void> scheduleNudge(int minuteOfDayIn, {required bool skipToday, int goalMinutes = 20}) async {
+    final minuteOfDay = minuteOfDayIn.clamp(0, 1439);
     await init();
     if (!_init) return;
     try {
