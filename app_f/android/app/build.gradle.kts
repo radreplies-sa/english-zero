@@ -6,7 +6,9 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
-val keystoreProps = Properties().apply { load(FileInputStream(rootProject.file("key.properties"))) }
+val keystoreFile = rootProject.file("key.properties")
+val keystoreProps = Properties().apply { if (keystoreFile.exists()) load(FileInputStream(keystoreFile)) }
+val hasSigning = keystoreFile.exists() && keystoreProps["storeFile"] != null
 android {
     namespace = "com.radreplies.english_zero"
     compileSdk = 37
@@ -34,18 +36,20 @@ android {
     }
 
     signingConfigs {
-        create("release") {
-            keyAlias = keystoreProps["keyAlias"] as String
-            keyPassword = keystoreProps["keyPassword"] as String
-            storeFile = file(keystoreProps["storeFile"] as String)
-            storePassword = keystoreProps["storePassword"] as String
+        if (hasSigning) {
+            create("release") {
+                keyAlias = keystoreProps["keyAlias"] as String
+                keyPassword = keystoreProps["keyPassword"] as String
+                storeFile = file(keystoreProps["storeFile"] as String)
+                storePassword = keystoreProps["storePassword"] as String
+            }
         }
     }
     buildTypes {
         release {
             // TODO: Add your own signing config for the release build.
             // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("release")
+            signingConfig = if (hasSigning) signingConfigs.getByName("release") else signingConfigs.getByName("debug")
         }
     }
 }

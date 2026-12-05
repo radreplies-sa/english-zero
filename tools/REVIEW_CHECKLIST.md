@@ -1,4 +1,4 @@
-# Review checklist (Gemini reviews #1-#5), status as of v0.4.3 build
+# Review checklist (Gemini reviews #1-#5), status as of v0.4.4 build
 Legend: DONE / NOT REAL / OPEN (v0.4)
 
 ## #1 gap list
@@ -99,3 +99,8 @@ Legend: DONE / NOT REAL / OPEN (v0.4)
 - grammar_hub stable id (FNV hash instead of hashCode): DONE; search by level/description: OPEN (minor)
 - quiz_block empty qs guard: DONE
 - Thanks and sources screen (sadaqa jariya note, Tatoeba CC BY 2.0 FR, Wiktionary CC BY-SA 4.0, wordfreq Apache 2.0): DONE (Settings > About, renamed "شكر ومصادر")
+## #12
+- build.gradle.kts without key.properties: DONE (release config only if key.properties exists; falls back to debug signing locally; CI unchanged)
+- Dictionary glosses for very common words: DONE (about 150 hand-written entries for ~130 common words in tools/dict_overrides.tsv replace the raw Wiktionary rows; rest of the dictionary is still raw Wiktionary)
+- prep.json strategy truncated: NOT REAL (the sample file was cut by my sampling script; all 8 entries are complete; test added)
+- Arabic sentences: DONE (best friend, TV sets, stray ىَ forms, 9 missing/wrong ؟ or . marks); full human review of translations still OPEN

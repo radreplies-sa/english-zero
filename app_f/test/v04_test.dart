@@ -42,4 +42,17 @@ void main() {
       }
     }
   });
+  test('prep.json parses and every strategy entry is complete', () {
+    final p = jsonDecode(File('assets/prep.json').readAsStringSync()) as Map;
+    final st = p['strategy'] as List;
+    expect(st.length, greaterThanOrEqualTo(4));
+    for (final e in st) {
+      expect((e['t'] as String).isNotEmpty, true);
+      expect((e['b'] as String).length, greaterThan(60), reason: e['t']);
+      expect(RegExp(r'[.!؟)]$').hasMatch((e['b'] as String).trim()), true, reason: 'truncated: ${e['t']}');
+    }
+    for (final w in p['writing'] as List) {
+      if (w['model'] != null) expect((w['model'] as String).length, greaterThan(300));
+    }
+  });
 }
