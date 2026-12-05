@@ -4,9 +4,11 @@ Usage: validate_dict.py [dict.tsv] [--report /path/prefix]
 Exit 1 on structural problems. Duplicate word+POS and flagged terms are reported as warnings."""
 import re, sys, json, unicodedata, os
 from collections import defaultdict
-args = [a for a in sys.argv[1:] if not a.startswith('--')]
-path = args[0] if args else 'app_f/assets/dict.tsv'
-prefix = sys.argv[sys.argv.index('--report') + 1] if '--report' in sys.argv else None
+argv = sys.argv[1:]
+prefix = None
+if '--report' in argv:
+    i = argv.index('--report'); prefix = argv[i + 1]; del argv[i:i + 2]
+path = argv[0] if argv else 'app_f/assets/dict.tsv'
 raw = open(path, encoding='utf-8').read()
 errs, warns = [], []
 if not raw.endswith('\n'): errs.append('no trailing newline')
