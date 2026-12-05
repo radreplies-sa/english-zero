@@ -1,4 +1,4 @@
-# Review checklist (Gemini reviews #1-#5), status as of v0.3.1 build
+# Review checklist (Gemini reviews #1-#5), status as of v0.4.0 build
 Legend: DONE / NOT REAL / OPEN (v0.4)
 
 ## #1 gap list
@@ -7,18 +7,18 @@ Legend: DONE / NOT REAL / OPEN (v0.4)
 - Streak/XP/levels: DONE (+ one free missed day in v0.3)
 - CEFR levels: DONE (A1-C2, 151 units)
 - Grammar explanations + dialogues before exercises: DONE (63 topics, 12 dialogues)
-- Self-assessment writing/speaking: PARTLY (checklists + timers); model answers OPEN
+- Self-assessment writing/speaking: PARTLY (checklists + timers); model answers DONE (4 Task 2 models + criteria)
 ## #2
 - Fast matching/visual MCQ/cloze: DONE (match, picture MCQ, fill)
-- Instant error correction with explanation: OPEN
-- SM-2 re-ask in different forms: OPEN
+- Instant error correction with explanation: DONE (why line per exercise type)
+- SM-2 re-ask in different forms: DONE (retry uses a different form of the item)
 - Streak freeze: DONE (1 free day, not a stored balance)
-- Daily/weekly challenges: OPEN
+- Daily challenge: DONE (10 questions, +30 XP once a day at 70%+); weekly: OPEN
 - Visual path map: OPEN
 - Consistent pronunciation not device dependent: NOT POSSIBLE free (device TTS; speed control added)
 - B2-C2 academic/idiom vocab: PARTLY (120 academic words); idioms OPEN
 - Connected dialogues formal/informal: PARTLY (12 dialogues); formal/informal OPEN
-- Study plan with target date: OPEN
+- Study plan with target date: DONE
 - Data pipeline checks: DONE (no empty/bad chars; 117 duplicate sentences across lessons, harmless)
 - Answer tolerance (case, spaces, contractions): DONE
 - Progress vs SM-2 state: NOT REAL (separate tables, saved per answer)
@@ -30,22 +30,22 @@ Legend: DONE / NOT REAL / OPEN (v0.4)
 - normEn both sides: DONE (applied to both)
 - RangeError in forUnitTest/forLevelExam/placement: NOT REAL (every level has >=15 units; tests validate)
 - wordToPic Pics.of!: NOT REAL (only called after hasPic check)
-- transMcq distractor length: OPEN (minor)
-- main.dart mounted: DONE; friendly init error screen: OPEN; NotoArabicTest fallback: NOT REAL (system Arabic font used)
-- Wrong answers replayed in lesson: DONE (once); explanation: OPEN
-- Weak words into practice screens: OPEN
+- transMcq distractor length: DONE
+- main.dart mounted: DONE; friendly init error screen: DONE; NotoArabicTest fallback: NOT REAL (system Arabic font used)
+- Wrong answers replayed in lesson: DONE (once); explanation: DONE
+- Weak words into practice screens: DONE (my weak words card)
 ## #4 UI part 1
 - exercise_view match _enOf duplicate meanings: DONE (unique meanings in matchSet)
 - _feedback options range: NOT REAL (answer index validated in tests)
 - Timer(14s) cancel: DONE
 - Key per exercise: NOT REAL (ValueKey per position already)
-- Factory re-created in build (home): OPEN (check)
+- Factory re-created in build (home): checked, factories are created on tap, not in build
 - placement formula: NOT REAL (perfect score reaches C2)
 - profile _dayName: NOT REAL (2020 base matches todayNum)
-- review tap speaks: OPEN (UX)
+- review tap speaks: DONE (intro and review)
 - models fromJson safe casts: OPEN (content validated by tests)
-- speakScore order-aware: OPEN
-- reminders tz fallback: OPEN
+- speakScore order-aware: DONE (+ test)
+- reminders tz fallback: DONE (Asia/Riyadh)
 ## #5 games etc
 - Speed round Random, feedback: DONE (0.3.1)
 - Memory empty guard: DONE
@@ -53,14 +53,17 @@ Legend: DONE / NOT REAL / OPEN (v0.4)
 - WritingPage target explicit: OPEN
 - QuizBlock didUpdateWidget: NOT REAL (new widget per page)
 - allWords level guard: DONE
-- Unify XP/daily goal/challenges: OPEN
-- Dialogues role-play/add to review: OPEN
-- Model answers, per-skill readiness: OPEN
+- Unify XP/daily goal/challenges: PARTLY (challenge XP goes through the same XP log)
+- Dialogues role-play/add to review: DONE
+- Model answers, per-skill readiness: DONE (mastery bars by lesson completion, not an exam score)
 ## #6 runner/db/state/dictionary/rich/settings
-- retried wrong answer requeue, gradeCard on retry: OPEN
-- ValueKey hashCode: OPEN
+- retried wrong answer requeue, gradeCard on retry: DONE
+- ValueKey hashCode: DONE (stable key)
 - db batching: NOT REAL at this scale
 - badges snapshot: OPEN (minor)
-- dictionary ranking before cap: OPEN
-- rich.dart unknown tags fallback: OPEN
+- dictionary ranking before cap: DONE (exact, prefix, contains; no early cap)
+- rich.dart unknown tags fallback: DONE
 - RadioGroup compiles: DONE (CI analyze + APK built with it)
+## Later suggestions
+- Content audit (v0.4): 186 sentences removed (sensitive, political, violent, off-tone), 158 Arabic punctuation fixes, 181 unsuitable word examples replaced or blanked. Sentences come from Tatoeba (CC BY 2.0); Arabic translations are community-made and were checked by rules, not by a human translator.
+- Still OPEN: idioms list, weekly challenge, visual path map, formal/informal dialogues, a human read of B2-C2 Arabic translations, real-phone testing.
