@@ -159,7 +159,13 @@ class _LessonRunnerState extends ConsumerState<LessonRunner> {
                     child: const Text('ابدأ التمارين', style: TextStyle(fontSize: 17))))),
       ]);
     }
-    final w = cfg.introWords[introIdx];
+    if (cfg.introWords.isEmpty) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) setState(() => introDone = true);
+      });
+      return const Center(child: CircularProgressIndicator());
+    }
+    final w = cfg.introWords[introIdx.clamp(0, cfg.introWords.length - 1)];
     final last = introIdx == cfg.introWords.length - 1;
     final sp = ref.read(speechProvider);
     return Column(children: [

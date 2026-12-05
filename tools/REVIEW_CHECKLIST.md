@@ -74,3 +74,5 @@ Legend: DONE / NOT REAL / OPEN (v0.4)
 - WritingPage model must be a String: DONE (type check)
 - Daily challenges: already DONE in v0.4.0 (weekly challenge still OPEN)
 - Visual path map between units and levels: OPEN
+- _picOption ex.answer guard: NOT REAL (it only compares i == ex.answer, no indexing)
+- _intro with empty introWords: DONE (guard added, skips to the exercises)
