@@ -1,0 +1,90 @@
+import 'package:flutter_tts/flutter_tts.dart';
+import 'package:speech_to_text/speech_to_text.dart';
+
+class SpeechService {
+  final FlutterTts _tts = FlutterTts();
+  final SpeechToText _stt = SpeechToText();
+  bool _ttsReady = false;
+  bool sttAvailable = false;
+  bool _sttInit = false;
+
+  Future<void> _initTts() async {
+    if (_ttsReady) return;
+    try {
+      await _tts.setLanguage('en-US');
+      await _tts.setSpeechRate(0.42);
+      await _tts.setPitch(1.0);
+    } catch (_) {}
+    _ttsReady = true;
+  }
+
+  Future<void> speak(String text, {double rate = 0.42}) async {
+    try {
+      await _initTts();
+      await _tts.setSpeechRate(rate);
+      await _tts.stop();
+      await _tts.speak(text);
+    } catch (_) {}
+  }
+
+  Future<void> stopSpeak() async {
+    try {
+      await _tts.stop();
+    } catch (_) {}
+  }
+
+  Future<bool> initStt() async {
+    if (_sttInit) return sttAvailable;
+    _sttInit = true;
+    try {
+      sttAvailable = await _stt.initialize(onError: (_) {}, onStatus: (_) {});
+    } catch (_) {
+      sttAvailable = false;
+    }
+    return sttAvailable;
+  }
+
+  bool get listening => _stt.isListening;
+
+  /// Listens once; onResult gets partial/final text.
+  Future<void> listen(void Function(String text, bool done) onResult) async {
+    if (!await initStt()) return;
+    await _stt.listen(
+      onResult: (r) => onResult(r.recognizedWords, r.finalResult),
+      localeId: 'en_US',
+      listenFor: const Duration(seconds: 12),
+      pauseFor: const Duration(seconds: 3),
+      listenOptions: SpeechListenOptions(
+          onDevice: true, partialResults: true, cancelOnError: true),
+    );
+  }
+
+  Future<void> stopListening() async {
+    try {
+      await _stt.stop();
+    } catch (_) {}
+  }
+}
+
+/// Score 0..100: share of expected words found in the transcript, in order-insensitive way.
+int speakScore(String expected, String heard) {
+  List<String> t(String s) => s
+      .toLowerCase()
+      .replaceAll(RegExp(r"[^a-z0-9' ]"), ' ')
+      .split(RegExp(r'\s+'))
+      .where((e) => e.isNotEmpty)
+      .toList();
+  final e = t(expected);
+  final h = t(heard);
+  if (e.isEmpty) return 0;
+  final pool = [...h];
+  var hit = 0;
+  for (final w in e) {
+    final i = pool.indexOf(w);
+    if (i >= 0) {
+      hit++;
+      pool.removeAt(i);
+    }
+  }
+  return (hit * 100 / e.length).round();
+}

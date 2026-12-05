@@ -1,0 +1,104 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+import '../state.dart';
+
+class SettingsPage extends ConsumerWidget {
+  const SettingsPage({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final app = ref.watch(appProvider);
+    final n = ref.read(appProvider.notifier);
+    return Scaffold(
+      appBar: AppBar(title: const Text('الإعدادات')),
+      body: ListView(children: [
+        ListTile(title: const Text('المظهر')),
+        RadioGroup<String>(
+          groupValue: app.theme,
+          onChanged: (v) => n.setKv('theme', v ?? 'system'),
+          child: const Column(children: [
+            RadioListTile<String>(title: Text('حسب النظام'), value: 'system'),
+            RadioListTile<String>(title: Text('فاتح'), value: 'light'),
+            RadioListTile<String>(title: Text('داكن'), value: 'dark'),
+          ]),
+        ),
+        const Divider(),
+        ListTile(
+            title: const Text('الهدف اليومي'),
+            subtitle: Text('${app.goal} نقطة خبرة'),
+            trailing: DropdownButton<int>(
+              value: [20, 50, 100, 150].contains(app.goal) ? app.goal : 50,
+              items: const [
+                DropdownMenuItem(value: 20, child: Text('20 (خفيف)')),
+                DropdownMenuItem(value: 50, child: Text('50 (عادي)')),
+                DropdownMenuItem(value: 100, child: Text('100 (جاد)')),
+                DropdownMenuItem(value: 150, child: Text('150 (مكثف)')),
+              ],
+              onChanged: (v) => n.setKv('goal', '${v ?? 50}'),
+            )),
+        SwitchListTile(
+          title: const Text('تذكير يومي'),
+          subtitle: Text(
+              'الساعة ${app.remindHour.toString().padLeft(2, '0')}:${app.remindMin.toString().padLeft(2, '0')}'),
+          value: app.remind,
+          onChanged: (v) async {
+            final r = ref.read(reminderProvider);
+            if (v) {
+              await r.requestPermission();
+              await r.schedule(app.remindHour, app.remindMin);
+            } else {
+              await r.cancel();
+            }
+            await n.setKv('remind', v ? '1' : '0');
+          },
+        ),
+        ListTile(
+          title: const Text('وقت التذكير'),
+          trailing: const Icon(Icons.access_time),
+          onTap: () async {
+            final t = await showTimePicker(
+                context: context,
+                initialTime: TimeOfDay(hour: app.remindHour, minute: app.remindMin));
+            if (t != null) {
+              await n.setKv('rh', '${t.hour}');
+              await n.setKv('rm', '${t.minute}');
+              if (app.remind) await ref.read(reminderProvider).schedule(t.hour, t.minute);
+            }
+          },
+        ),
+        const Divider(),
+        ListTile(
+            leading: const Icon(Icons.info_outline),
+            title: const Text('حول التطبيق والمصادر'),
+            onTap: () => Navigator.push(
+                context, MaterialPageRoute(builder: (_) => const AboutPage()))),
+      ]),
+    );
+  }
+}
+
+class AboutPage extends ConsumerWidget {
+  const AboutPage({super.key});
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final r = ref.read(contentProvider);
+    return Scaffold(
+      appBar: AppBar(title: const Text('حول التطبيق')),
+      body: ListView(padding: const EdgeInsets.all(18), children: [
+        Text('English من الصفر', style: Theme.of(context).textTheme.headlineSmall),
+        const SizedBox(height: 8),
+        Text('${r.totalUnits} وحدة، ${r.totalLessons} درساً، ${r.totalWords} كلمة. يعمل بالكامل بدون إنترنت.'),
+        const SizedBox(height: 18),
+        const Text('المصادر والتراخيص', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 17)),
+        const SizedBox(height: 8),
+        const Text(
+            '• جمل الأمثلة وترجماتها العربية: مشروع Tatoeba (tatoeba.org)، رخصة CC BY 2.0 FR، من إسهامات متطوعين.\n\n'
+            '• القاموس الإنجليزي-العربي وبعض معاني الكلمات: ويكاموس (Wiktionary) عبر kaikki.org، رخصة CC BY-SA 4.0. التعديلات: اختيار وتصفية وإعادة ترتيب.\n\n'
+            '• ترتيب الكلمات حسب الشيوع: مكتبة wordfreq (Apache 2.0، بيانات بمصادر مفتوحة).\n\n'
+            '• الدروس والقواعد والتمارين والمفردات المصنفة بالمواضيع: محتوى أصلي كُتب لهذا التطبيق.\n\n'
+            '• النطق يستخدم صوت الإنجليزية المثبت في هاتفك (محرك تحويل النص إلى كلام)، ويعمل دون إنترنت إذا كان صوت الإنجليزية محمّلاً.\n\n'
+            'القاموس قد يحتوي على معانٍ غير دقيقة في بعض الكلمات النادرة. الدروس مصحّحة أكثر منه.'),
+      ]),
+    );
+  }
+}
