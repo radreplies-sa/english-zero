@@ -96,7 +96,7 @@ class SettingsPage extends ConsumerWidget {
         const Divider(),
         ListTile(
             leading: const Icon(Icons.info_outline),
-            title: const Text('حول التطبيق والمصادر'),
+            title: const Text('شكر ومصادر وعن التطبيق'),
             onTap: () => Navigator.push(
                 context, MaterialPageRoute(builder: (_) => const AboutPage()))),
       ]),
@@ -110,11 +110,27 @@ class AboutPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final r = ref.read(contentProvider);
     return Scaffold(
-      appBar: AppBar(title: const Text('حول التطبيق')),
+      appBar: AppBar(title: const Text('شكر ومصادر')),
       body: ListView(padding: const EdgeInsets.all(18), children: [
         Text('English من الصفر', style: Theme.of(context).textTheme.headlineSmall),
         const SizedBox(height: 8),
         Text('${r.totalUnits} وحدة، ${r.totalLessons} درساً، ${r.totalWords} كلمة. يعمل بالكامل بدون إنترنت.'),
+        const SizedBox(height: 14),
+        Container(
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+              color: Theme.of(context).colorScheme.primaryContainer,
+              borderRadius: BorderRadius.circular(14)),
+          child: const Text(
+              'هذا التطبيق مجاني بالكامل لوجه الله تعالى، صدقة جارية عن صاحبه ووالدته، وليس للبيع. '
+              'لا يجمع بياناتك ولا يحتوي على إعلانات. إن نفعك فادعُ لهما بالرحمة والمغفرة، وشاركه مع من تحب.',
+              style: TextStyle(fontSize: 16, height: 1.6)),
+        ),
+        const SizedBox(height: 18),
+        const Text('شكر لأصحاب البيانات المفتوحة',
+            style: TextStyle(fontWeight: FontWeight.w800, fontSize: 17)),
+        const SizedBox(height: 6),
+        const Text('شكراً لمتطوعي Tatoeba وويكاموس وwordfreq على عملهم المفتوح الذي جعل هذا التطبيق ممكناً.'),
         const SizedBox(height: 18),
         const Text('المصادر والتراخيص', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 17)),
         const SizedBox(height: 8),
