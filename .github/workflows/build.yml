@@ -28,6 +28,8 @@ jobs:
       - name: Raise Gradle memory for the CI runner (7 GB RAM)
         run: |
           sed -i 's/org.gradle.jvmargs=.*/org.gradle.jvmargs=-Xmx3g -XX:MaxMetaspaceSize=1g/; s/kotlin.daemon.jvmargs=.*/kotlin.daemon.jvmargs=-Xmx2g/; s/kotlin.compiler.execution.strategy=.*/kotlin.compiler.execution.strategy=daemon/' app_f/android/gradle.properties
+      - name: Fonts for render smoke test
+        run: sudo apt-get install -y fonts-noto-core >/dev/null
       - name: Analyze and test
         run: |
           cd app_f
