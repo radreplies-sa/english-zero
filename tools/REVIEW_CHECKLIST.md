@@ -109,3 +109,5 @@ Legend: DONE / NOT REAL / OPEN (v0.4)
 - ensureCard loop without await: DONE (sequential, awaited)
 - audit_examples.py exec: DONE (normal import; audit_content.py has a main guard)
 - docs/index.html version text 0.2.0: DONE (0.4.5)
+## v0.4.6
+- Welcome glow on every launch (sadaqa jariya note, fade in, soft pulse, fade out after about 6.5 s, ignores touches): DONE

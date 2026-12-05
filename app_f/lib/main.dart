@@ -11,6 +11,7 @@ import 'ui/review.dart';
 import 'ui/practice.dart';
 import 'ui/exam_prep.dart';
 import 'ui/invite.dart';
+import 'ui/welcome_glow.dart';
 import 'core/extra.dart';
 
 Future<void> main() async {
@@ -81,7 +82,9 @@ class _EnglishAppState extends ConsumerState<EnglishApp> {
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       locale: const Locale('ar'),
       supportedLocales: const [Locale('ar'), Locale('en')],
-      builder: (c, child) => Directionality(textDirection: TextDirection.rtl, child: child!),
+      builder: (c, child) => Directionality(
+          textDirection: TextDirection.rtl,
+          child: Stack(children: [child!, const WelcomeGlow()])),
       home: !ready
           ? const Scaffold(body: Center(child: CircularProgressIndicator()))
           : (app.onboarded ? const Shell() : const OnboardingPage()),
