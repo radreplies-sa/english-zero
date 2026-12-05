@@ -115,3 +115,11 @@ Legend: DONE / NOT REAL / OPEN (v0.4)
 ## v0.4.7
 - Dictionary typography cleanup: removed stray space before Arabic comma/semicolon in 7,693 glosses (plus 73 hand-written override glosses, same fix, meanings untouched); verified typography-only diff, all other columns byte-identical: DONE
 - Checked Gemini's duplicate-merge and notes-column claims against dict.tsv: no exact duplicates exist (1,732 repeated words are legit homograph entries with different POS/gloss, kept); 27 Latin parenthetical notes are intentional hand-written overrides, kept: DONE
+
+## v0.4.8
+- Dictionary: removed 35 vulgar/slur rows, fixed 60 wrong or vulgar glosses, closed 7 broken IPA strings; 19,938 to 19,903 rows, 4 columns each, overrides untouched: DONE
+- dialogues.json: answer positions no longer cluster at option 2 (spread 0/1/2), 7 option sets rebalanced in length; all answers checked against the lines: DONE
+- grammar_extra.json: 15 rules, tags and [[ ]] {{ }} tokens balanced, answer positions spread, one nonsense distractor and one stray-space question fixed: DONE
+- prep.json: all reading/listening answers checked against the texts; l4 gender-based question replaced (text has no gender); 2 mcq option sets rebalanced; positions spread; writing items without model are intentional open exercises (app guards for missing model): DONE
+- emoji.json: removed 33 risky/unclear keys (incl. stupid, prison, jail, neck), replaced 22 with emoji that render on older Android, added 15 animal keys; keys already lowercase/trimmed: DONE
+- Note: tools/gen_dialogues.py and tools/gen_grammar.py regenerate the old JSON; do not re-run them over the fixed files.

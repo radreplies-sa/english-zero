@@ -295,7 +295,7 @@ the best	noun	صفوة
 man	noun	رجل	/ˈmæn/
 love	verb	ود، علق، أحب	
 love	noun	حب، محبة، عشق	/lʌv/
-I don't know	intj	لا أعلم، لا أعرف، لست أدري	[ɑ̈ɪ̯(d)oʊ̯̃(ʔ)(t̚)noʊ̯]
+I don't know	intj	لا أعلم، لا أعرف، لست أدري	/aɪ doʊnt noʊ/
 long	verb	لهف، تشوق، ظمئ	
 look	verb	ينظر، يبدو	/lʊk/
 use	verb	يستخدم	
@@ -466,13 +466,13 @@ night	noun	ليل
 city	noun	بلدة، مدينة، بلد	
 lot	noun	سهم، عرصة، قسط	
 going down	noun	غروب	
-play	verb	مثل، لعب، شمع	/pleɪ̯/ [pɫ̥eɪ̯ ~ pʰɫeɪ̯]
+play	verb	مثل، لعب، شمع	/pleɪ̯/
 until	prep	حتى، إلى	/ʌnˈtɪl/
 want something	verb	حرص	
 days	noun	أيام	
 first part	noun	أول	
 until	conj	حتى، ريثما	
-play	noun	لعب، ملعب	/pleɪ̯/ [pɫ̥eɪ̯ ~ pʰɫeɪ̯]
+play	noun	لعب، ملعب	/pleɪ̯/
 come after	verb	لحق	
 going down	adj	نازل	
 lot-	adj	قدري	
@@ -523,7 +523,7 @@ by night	adv	ليلا
 be few	verb	قل	
 let be	verb	ودع	
 man-made	adj	صنعي	
-women	noun	مناكح	
+women	noun	نساء	
 week	noun	أسبوع، جمعة، اسبوع	/wiːk/
 system	noun	نظام، جهاز، منظومة	/ˈsɪstəm/
 very old	adj	عادي، فان	
@@ -655,7 +655,7 @@ go away	verb	غرب، فصل، زال
 country	noun	بلد، أرض، دار	/ˈkʌntɹi/
 point out	verb	ذكر، أشار، نوه	
 open	adj	مفتوح، محلول، علني	/ˈəʊ.pən/
-season	noun	فصل، موسم، عصر	[ˈsiː.zn̩]
+season	noun	فصل، موسم، عصر	/ˈsiː.zn̩/
 open	verb	فتح، حل، فرج	/ˈəʊ.pən/
 thank	verb	شكر، تشكر	
 be far	verb	نوى، عزب، سحق	
@@ -686,7 +686,7 @@ then however	conj	ف
 call up	verb	دعا، حشد	
 following	adj	تابع، لاحق، تال	
 area	noun	ساحة، بقعة، رقعة	
-black	adj	أحم، أسود، أكحل	
+black	adj	أسود، سواد	
 whole	noun	كافة، كل، عموم	
 in general	adv	عموما، أساسا، إجمالا	
 together	adv	معا	
@@ -694,7 +694,7 @@ war	verb	حارب
 be open	verb	انفتح، استهدف	
 following	prep	عقب	
 set back	verb	أخر	
-black	noun	زنجي، أسود، سواد	/blæk/
+black	noun	أسود، سواد	/blæk/
 let go	verb	سدر	
 the whole	noun	شرشرة	
 called back	adj	مسحوب	
@@ -865,7 +865,6 @@ taking	noun	متناول، استغراق
 a death	noun	موتة	
 large	verb	فضفض	
 a problem	noun	إشكالية	
-fuck	verb	ناك، نكح	/fʌk/
 pretty	adj	صباح، وسيم، صبيح	
 girl	noun	بنت، فتاة، طفلة	/ˈɡɜːl/
 remember	verb	تذكر، اذكر، استذكر	
@@ -1257,7 +1256,7 @@ date	noun	تمر، تاريخ، ميعاد
 site	noun	موقع، وضعة	
 strong	adj	شديد، وثيق، بئيس	
 look happy	verb	بش	
-sex	noun	مضاجعة، شق	
+sex	noun	جنس	
 go west	verb	غرب	
 fight with	verb	واقع	
 miss	verb	فوت، قصر، أخطأ	
@@ -1292,7 +1291,6 @@ total	noun	جماع، مجمل، عموم
 getting together	noun	تقابل	
 cut up	verb	قصب	
 total	verb	أجمل	
-have sex	verb	تماس	
 make ready	verb	حضر، أعد	
 parents	noun	أبوان، والدان، ذو	
 get across	verb	عبر	
@@ -1351,7 +1349,7 @@ taking away	noun	غول
 inside	noun	ضمن، بطانة، داخل	
 inside	prep	ضمن، داخل	
 test	verb	خبر، بلا، امتحن	
-happen to	verb	حزب، تأتى، اعترض	
+happen to	verb	تأتى، اعترض	
 private	adj	مخصوص، خصوصي، عرفي	
 private	noun	فرد، عسكري	
 make clear	verb	بين، وضح، أوضح	
@@ -2562,7 +2560,7 @@ action movie	noun	أكشن
 overall	noun	مئزر	
 contact someone	verb	راسل	
 side effect	noun	أثر جانبي	
-gay	adj	مثلي، مثلية، جيى	/ɡeɪ/
+gay	adj	مثلي	/ɡeɪ/
 reality	noun	واقع، حقيقة، واقعية	
 in reality	noun	حقيقة	
 male	noun	ذكر، رجل	/meɪl/
@@ -2749,7 +2747,7 @@ prior to	prep	قبل
 species	noun	نوع، شرج	/ˈspiːʃiːz/
 powerful	adj	عزيز، قادر، جبار	
 distance	noun	بعد، مسافة، بون	/ˈdɪst(ə)n(t)s/
-serve	verb	خدم، عبد، قطن	/sɜːv/
+serve	verb	خدم	/sɜːv/
 appear	verb	شبح، نجم، برز	
 be fat	verb	قصد، سمن، عجن	
 powerful	verb	قوي	
@@ -3088,7 +3086,7 @@ till	prep	إلى
 till	verb	حرث	
 spirit	noun	روح، نقيبة، مشاش	
 trouble	noun	شقة، مأزق، أذية	
-bet	noun	خطر	
+bet	noun	رهان	
 dangerous	adj	خطر	
 camp	noun	مخيم، معسكر، محلة	
 leaves	noun	ورق	
@@ -3264,7 +3262,6 @@ make progress	verb	تطور
 fellow	noun	زميل	
 make aware	verb	وعى	
 cast off	verb	انسلخ	
-bitch	noun	داعر، عاهر، داعرة	
 wild man	noun	إنسان الغابة	
 ad	noun	دعاية	
 setting about	noun	مبادرة	
@@ -3274,7 +3271,7 @@ wake	verb	استيقظ، أنهض	/ˈweɪ̯k/
 pull away	verb	أماط	
 magic	noun	سحر	/ˈmad͡ʒɪk/
 standard language	noun	معيرة لغة	
-at length	prep_phrase	أخيرا	[æʔ ˈlɛŋθ]
+at length	prep_phrase	أخيرا	/æt ˈlɛŋθ/
 guide	verb	هدى، رشد، أرشد	
 beauty	noun	رونق، حسناء، ملاحة	
 fix	verb	صلح، أصلح، رم	/fɪks/
@@ -3348,7 +3345,7 @@ mad	adj	مجنون، كلب، زعل
 separate area	noun	مصر	
 religion	noun	ديانة، دين	
 walking past	adj	مار	
-wine	noun	نبيذ، خمر، شراب	/ˈwaɪ̯n/
+wine	noun	نبيذ، خمر	/ˈwaɪ̯n/
 edge	noun	حافة، شفر، جال	
 forever	adv	أبدا	
 roll out	verb	صفح، فرد	
@@ -3618,7 +3615,7 @@ fixed	verb	ثبت
 fixed	adj	نشب، مثبت، مقرر	
 enemy	noun	قتل، عدو، خصيم	
 keep busy	verb	شغل	
-beer	noun	مزر، جعة، بيرة	
+beer	noun	جعة، بيرة	
 command	verb	أمر، حكم، أوعز	
 command	noun	أمر، حكم، مرسوم	/kəˈmɑːnd/
 get tired	verb	تعب	
@@ -4033,7 +4030,6 @@ conflict with	verb	تناحر
 remove far	verb	أسحق	
 reference data	noun	بيانات مرجعية	
 aircraft	noun	طائرة	/ˈɛə.kɹɑːft/
-son of a bitch	noun	ابن كلب، ابن الشرموطة، ابن العاهرة	
 coffee table	noun	طاولة قهوة، طاولة للقهوة	
 determine	verb	نص، وقت، قدر	
 upper class	noun	علية القوم	
@@ -4173,7 +4169,7 @@ draft	noun	مسودة، سوق
 prime minister	noun	رئيس وزراء، رئيس حكومة	
 be familiar	verb	علم	
 guilty	adj	جان، مذنب	
-alcohol	noun	كحول، غول، ترياق	/ˈæl.kə.hɒl/
+alcohol	noun	كحول	/ˈæl.kə.hɒl/
 id	noun	هو	
 breakfast	verb	فطر، أفطر، كسر الصفرة	
 have breakfast	verb	فطر، أفطر، تروق	
@@ -5009,8 +5005,8 @@ soccer	noun	كرة القدم
 pocket	noun	حوصل، مثانة	
 rescue	noun	منجاة، خلاص، تسليم	
 guitar	noun	قيثارة	
-rape	noun	شلجم، اغتصاب	
-rape	verb	اغتصب، غصب، سلب	
+rape	noun	اغتصاب	
+rape	verb	اغتصب	
 relative	noun	قريب، ولي	
 earn	verb	كسب، استحق، حبش	/ɜːn/
 temporary	adj	مؤقت، موقت	
@@ -5435,7 +5431,6 @@ an anger	noun	زخة
 soil	verb	قذر، دنس	
 trash can	noun	مزبلة	
 bath-man	noun	بلان	
-make naked	verb	زلط	
 suck in	verb	مغد	
 trash	noun	كناسة، نفايات	
 upper arm	noun	عضد	
@@ -5553,7 +5548,7 @@ hire	verb	أجر، استكرى، هال
 butter	noun	زبدة، زبد	/ˈbʌtəɹ/
 grant victory	verb	ظفر، نصر	
 delay	noun	كلة، ثمل، ريث	
-marry	verb	تزوج، زوج، نكح	/ˈmæɹi/
+marry	verb	تزوج، زوج	/ˈmæɹi/
 delay	verb	أنى، سوف، أجل	
 have buried	verb	أقبر	
 pot	noun	قدر، إناء، طنجرة	/pɒt/
@@ -5605,7 +5600,7 @@ nowhere	adv	إلى لا مكان	/ˈnoʊ.(h)wɛɹ/
 angel of death	noun	ملك الموت، ملك موت	
 arab	adj	عربي	
 arab	noun	عربي	
-marry off	verb	زوج، أنكح	
+marry off	verb	زوج	
 entrance	noun	مدخل، باب، دخول	
 translation	noun	ترجمة، نقل	/tɹænzˈleɪʃən/
 intense	adj	بليغ، قوي، بالغ	
@@ -5915,7 +5910,7 @@ terrorist	adj	إرهابي
 reporter	noun	مقرر، مراسل	
 impression	noun	انطباع، تأثير	
 frequently patient	adj	صبار	
-breast	noun	حضن، ثدي، نهد	
+breast	noun	صدر، ثدي	
 input	noun	مدخل	
 cotton	noun	قطن، عطب، كرسف	
 sequence	noun	متتالية، تسلسل، ترتيب	
@@ -7313,7 +7308,6 @@ boxing	noun	ملاكمة
 rat on	verb	وشى	
 political prisoner	noun	سجين سياسي، معتقل سياسي	
 partial	adj	جزئي	/ˈpɑɹʃəl/
-piss	noun	شخ	
 make ukrainian	verb	أكرن	
 lead gradually	verb	استدرج	
 expanding	noun	توسيع	
@@ -7831,7 +7825,7 @@ jurisdiction	noun	مدينة، حكم، قضاء
 import	noun	معنى، استيراد	
 rental	noun	كراء	
 breakdown	noun	عطل، صدام	
-lung	noun	سحر، رئة	
+lung	noun	رئة	
 a declaration	noun	قول	
 publish	verb	أعلن، صرح، أصدر	
 assisted	adj	موفق	
@@ -8268,7 +8262,7 @@ a shout	noun	هتفة
 subscription	noun	اشتراك	/səbˈskɹɪpʃən/
 be ignorant	verb	غبي	
 ignorant	adj	جاهل، غبي	
-penis	noun	ذكر، غرمول، عتر	
+penis	noun	قضيب، عضو ذكري	
 tent	noun	خيمة، سرادق، بيت	
 brass	noun	شبه، صفر	/bɹɑːs/
 adequate	adj	واجب	
@@ -8436,7 +8430,6 @@ harvest	verb	حصد، جنى، اجتنى
 remaining quietly	adj	مطمئن	
 reject	verb	أبى، رفض، استنكف	
 harvest	noun	حصاد، خرفة، صيفة	/ˈhɑɹ.vəst/
-sexually excited	adj	غلم	
 tin	noun	قصدير، صفيحة	
 suited	adj	أهل	
 range freely	verb	مرج	
@@ -8533,7 +8526,7 @@ cease doing	verb	زال
 anchor	noun	أنجر، مرساة، خابور	
 arch	verb	قبا، جسر، قبى	
 arch	noun	طاق، عقد، قنطرة	
-liar	noun	والع، كاذب، خراط	
+liar	noun	كاذب	
 gut	noun	معى، مصير	
 consultation	noun	شورى، استشارة، عيادة	
 ta'	noun	تاء	
@@ -8942,7 +8935,7 @@ become evident	verb	بدا
 listen secretly	verb	تسمع، تنصت	
 characteristic	noun	عرض، ميسم، خصيصة	
 clash	verb	صج، احتك، اصطدم	
-tumor	noun	ورم، خراط	
+tumor	noun	ورم	
 grasp	noun	قبضة، تناول، إحاطة	
 rub off	verb	حك، حف	
 tiny particles	noun	ذر	
@@ -8997,7 +8990,7 @@ poker	noun	بوكر
 scout	noun	رائد	
 opposite-sex attraction	noun	مغايرة جنسية	
 fortunately	adv	لحسن الحظ	/ˈfɔː.t͡ʃə.nɪt.li/
-sexuality	noun	جنسية	/sɛk.ʃuːˈæ.lɪ.ti/
+sexuality	noun	جنسانية	/sɛk.ʃuːˈæ.lɪ.ti/
 forbidden	adj	حجر، حرم، محرم	
 toast	verb	قمر، حمص	
 pillow	noun	مخدة، وسادة، فراش	
@@ -9069,7 +9062,7 @@ countless	adj	عرمرم
 puzzle	noun	بازل، أحجية	
 make  triumph	verb	أعدى	
 bothered	verb	انزعج	
-pee	verb	بول، شخ	/ˈpiː/
+pee	verb	تبول	/ˈpiː/
 artillery	noun	مدفعية	
 tab	noun	علامة تبويب	/tæb/
 cooler	noun	مبرد	
@@ -9193,7 +9186,7 @@ profound	adj	بالغ، سحيق
 incorrect	adj	غلط، خطأ، ملحون	
 chess	noun	شطرنج	
 spice	noun	تابل، أبزار، بهار	
-breasts	noun	كعب، رمان	
+breasts	noun	ثديان	
 receive kindly	verb	قبل	
 dull	adj	خدر، راتب، كليل	
 lance	verb	فطر	
@@ -9447,7 +9440,7 @@ exterior	noun	خارج، شيار، ضاحية
 massacre	verb	قتل، نحر، ذبح	
 hay	noun	تبن، حشيش	
 likelihood	noun	ترجيح، احتمال	
-alcoholic	adj	سكير، كحولي، روحاني	
+alcoholic	adj	كحولي، مدمن كحول	
 glow	noun	هلال، رونق	
 nationalist	noun	وطني، قومي	
 turtle	noun	سلحفاة، غيلم، رق	/ˈtɜːtl̩/
@@ -9640,7 +9633,6 @@ plague	noun	طاعون، بلاء
 specialty	noun	خاصية، خصوصية، اختصاص	
 module	noun	وحدة	
 become unemployed	verb	تعطل	
-bastard	noun	نغل	
 fond	adj	حنون	
 confidential talk	noun	نجوى	
 fail financially	verb	أفلس	
@@ -9688,7 +9680,7 @@ baron	noun	بارون
 thief	noun	سارق، سراق، حرامي	
 attachment	noun	ملحق، غروى، ضميمة	
 socialism	noun	اشتراكية، اجتماعية	
-confession	noun	ديانة، اعتراف	
+confession	noun	اعتراف	
 sadness	noun	غمة، حزن، شجن	
 abbey	noun	دير الرهبان	
 be reversed	verb	تقلب، انعكس، تعاكس	
@@ -9749,7 +9741,7 @@ reversed	adj	منقلب
 robbed	adj	مسروق	
 carved	adj	منحوت	
 immense	adj	غامر	
-be overwhelmed	verb	استنكح	
+be overwhelmed	verb	غُمر	
 overwhelmed	adj	مبهور	
 cellular data	noun	بيانات خلوية	
 bunny	noun	خرنق، أرنوب	/ˈbʌni/
@@ -9833,13 +9825,12 @@ fortune cookie	noun	كعكة الحظ
 metric system	noun	نظام متري	
 Wi-Fi	noun	واي فاي	/ˈwaɪ.faɪ/
 screw pine	noun	كاذي	
-whore	noun	داعر، عاهر، ساقطة	
 sovereignty	noun	حاكمية، ملك	
 fragile	adj	هش، قصف، واه	
 be lively	verb	شب، نشط	
 curtain	noun	رواق، كلة، حجاب	
 fulfill	verb	وفى، استوفى، فعل	
-strips	noun	شرموطة	
+strips	noun	شرائح	
 lethal	adj	قاض، قاتل	
 fatigue	noun	كد، تعب، أين	
 referee	noun	محكم، حكم	
@@ -9875,7 +9866,6 @@ legion	noun	فيلق، جحفل
 legion	verb	فيلق	
 rig	verb	صفح، فخخ	
 thrust	verb	وتد، زرق، سلق	
-whore	verb	بغى	
 prompt	adj	فوري	
 imported goods	noun	جلب	
 lime	adj	ليمي	
@@ -9898,7 +9888,6 @@ advancing	noun	ترق، إقدام
 surgical mask	noun	كمامة	
 surf	verb	ركمج، تصفح	
 mistress	noun	بعلة، مضيفة	
-gay lad	noun	فرهد	
 mounting	adj	معتل، متصاعد، صاعد	
 maid	noun	جارية، فتاة، خدام	/meɪd/
 final whistle	noun	صافرة نهائية	
@@ -10057,7 +10046,7 @@ doe	noun	ظبية
 be tasty	verb	لذ، قدي، قدا	
 commanding	adj	جبري، قهري	
 spill	verb	هرق، دلق، سكب	
-urine	noun	شخ، بول	
+urine	noun	بول	
 synthesis	noun	خلاصة، تركيب	
 carriage house	noun	ملحق	
 monopoly	noun	احتكار	
@@ -10177,7 +10166,7 @@ surge	noun	موج، اندفاع
 cube	noun	كعبة، مكعب	
 token	noun	الرمو، علم، آية	/ˈtəʊkən/
 remedy	noun	دواء، علاج، شفاء	
-vagina	noun	مهبل، فرج	/vəˈdʒaɪ.nə/
+vagina	noun	مهبل	/vəˈdʒaɪ.nə/
 vocabulary	noun	طليق اللسان	
 endure	verb	دام، بقي، وصب	
 decoration	noun	وسام، زخرف، تحسين	
@@ -10186,7 +10175,7 @@ drift	verb	نجف
 tiny particle	noun	ذرة	
 methodology	noun	منهج	
 chickens	noun	دجاج	
-sexual maturity	noun	حلم، احتلام	
+sexual maturity	noun	بلوغ	
 murderer	noun	قاتل، سفاح	
 scent	noun	رائحة، روائح، عطر	/sɛnt/
 decree	noun	مرسوم، أمر، إرادة	
@@ -10784,7 +10773,6 @@ cardiac arrest	noun	سكتة قلبية
 vip	noun	أعيان	
 hard-hearted	adj	غليظ القلب	
 turf	noun	جازون، كازون	
-queer	noun	كوير، حر الجنس	
 absent-minded	adj	سرحان	
 duchess	noun	دوقة	
 tapping	noun	بزل	
@@ -10797,9 +10785,7 @@ tamil	adj	تاميلي
 professionally	adv	بمهنية	
 reckon up	verb	فذلك	
 be absent-minded	verb	انسرح	
-queer	adj	كوير، كويري	/kwɪə/
 loading gauge	noun	مقياس الحمولة	
-slut	noun	عاهرة	/slʌt/
 greedy	adj	مسك، لهم، جشع	
 thickness	noun	سمك، كثافة، ثخانة	
 prestige	noun	سمعة، كرامة، اعتبار	/pɹɛsˈtiːd͡ʒ/
@@ -10960,7 +10946,6 @@ serum	noun	مصل دم، مصل	/ˈsɪəɹəm/
 be sunk	verb	خدع	
 joker	noun	بهلول	
 jewellery	noun	مجوهرات	
-erotic	adj	شبقي، غزلي، غرامي	
 stray off	verb	مرق	
 fatty meat	noun	مصهب	
 be postponed	verb	كلأ	
@@ -11081,11 +11066,11 @@ aluminium	noun	ألومنيوم	/ˌæl.(j)ʊˈmɪn.i.əm/
 troll	noun	طرول	/tɹɒl/
 dilemma	noun	معضلة	/daɪˈlɛmə/
 philosopher	noun	فيلسوف	/fɪˈlɒs.ə.fə(ɹ)/
-homosexual	adj	مثلي الجنس، مثلي، شاذ جنسيا	/ˌhɒməʊˈsɛksjuːəl/
+homosexual	adj	مثلي الجنس، مثلي	/ˌhɒməʊˈsɛksjuːəl/
 perceive	verb	أحس، استشعر، استعرف	
 concealed	adj	مغيب، مضمر، مستور	
 vanished	adj	غائب، دارس	
-a homosexual	noun	لوطي، مثلي الجنس	
+a homosexual	noun	مثلي الجنس	
 choke	verb	غص، زرد، خنق	
 rug	noun	كليم، زربية، زولية	
 verb	noun	فعل	
@@ -11244,7 +11229,6 @@ evil deed	noun	عملة
 template	noun	قالب	
 induction	noun	تحريض، حث	/ɪnˈdʌkʃən/
 stove	noun	مدفأ، مدفأة	
-hooker	noun	مومس، مومسة	
 paramount chief	noun	عاهل	
 rubbish bin	noun	مزبلة	
 a cork	noun	فلينة	
@@ -11384,7 +11368,7 @@ acclaimed	adj	ممدوح
 melting pot	noun	بوتقة	
 haircut	noun	تسريحة	
 bikini	noun	بيكيني	/bɪˈkiː.ni/
-bisexual	adj	زهرة خنثى	/baɪˈsɛk.ʃʊ.əl/
+bisexual	adj	ثنائي الميل الجنسي	/baɪˈsɛk.ʃʊ.əl/
 fin	noun	زعنفة	/fɪn/
 butterflies	noun	فراش	
 receipts	noun	مدخول، دخل	
@@ -11577,7 +11561,6 @@ shady garden	noun	ظل
 enduring	adj	دائم، قيوم، صابر	
 noisy	adj	صخب، بربر، صاخب	
 confuse	verb	أربك، حير، شوش	/kənˈfjuːz/
-orgasm	noun	هزة الجماع، نشوة	
 wander	verb	جال، هام، عار	
 weak verb	noun	فعل معتل	
 prostate	noun	موثة، بروستات	
@@ -11669,7 +11652,6 @@ suppress	verb	كتم، قمع، كمت
 pinned	adj	مثبت	
 disagreement	noun	خلاف، اختلاف	
 become ripe	verb	جدر، ينع، اختمر	
-pornography	noun	إباحية	
 crunch	verb	جرش، قرع، قرش	/kɹʌnt͡ʃ/
 chew	verb	مضغ، عجم، علك	
 render awkward	verb	سمج	
@@ -12164,7 +12146,6 @@ pigeon-like	adj	حمامي
 knockout	noun	إقصاء	
 a motel	noun	موتيل	
 noun	noun	اسم الذات، اسم	/naʊn/
-motherfucker	noun	يا ابن القحبة	/mʌðəˌfʌkə/
 pudding	noun	بودنغ	/ˈpʊdɪŋ/
 granny	noun	جدة، تيتة	/ˈɡɹæni/
 crank	noun	مرفق	/kɹænk/
@@ -12280,7 +12261,6 @@ lumber	noun	خشب
 multitude	noun	كم، صت، صتيت	
 hum	verb	دوى، طن، أغن	
 inventor	noun	مبدع، مخترع، خالق	
-fart	noun	ريح	
 slender	adj	نحيف، أهيف، طوي	
 sermon	noun	كرز، عظة، وعظ	
 nineteen	num	تسعة عشر	
@@ -12362,7 +12342,7 @@ egyptian willow	noun	بان
 drip	verb	قطر، تقطر، تحلب	
 let drip	verb	قطر	
 cushion	noun	وسادة، مخدة، رفرف	/ˈkʊʃən/
-prostitute	noun	بغي، ساقطة، بائعة هوى	
+prostitute	noun	بغي	
 dictate	verb	أمل، لقن، أملى	
 constituent	noun	جزء، عامل، مكون	
 trumpet	noun	بوق، شبور، نفير	
@@ -12491,7 +12471,7 @@ discourage	verb	ثبط
 poisonous	adj	سام، مسموم	
 pike pole	noun	كلاب	
 piercing	noun	إرزيز، طعن، اختراق	
-sexual intercourse	noun	مجامعة، وطء، معاشرة	
+sexual intercourse	noun	جماع	
 orchard	noun	بستان	
 pounding	noun	ذر	
 be ambiguous	verb	أشكل، التبس، نكر	
@@ -12658,7 +12638,7 @@ meteor	noun	نيزك، شهاب
 deity	noun	إل، لاهوت، رب	
 mash	noun	هريس، هريسة، رب	
 summon	verb	استقدم، دعا، رافع	
-rag	noun	خرقة، شرموطة	
+rag	noun	خرقة	
 uneven	adj	وتر	
 cloudy	adj	غائم، مغيم، أغبش	
 suitcase	noun	حقيبة سفر	
@@ -13233,7 +13213,7 @@ be blended	verb	امتزج
 cider	noun	سيدر	/ˈsaɪ̯.dɚ/
 primer	noun	كتاب تمهيدي	/ˈpɹaɪ.mə/
 resilient	adj	مرن	/ɹɪˈzɪl.jənt/
-hangover	noun	خمار، خمار السكر، صداع الخمر	/ˈhæŋəʊ̯vəː/ ~ /ˈhæŋɵ̞ʊ̯vəː/
+hangover	noun	خمار، خمار السكر، صداع الخمر	/ˈhæŋəʊ̯vəː/
 cling	verb	دمن، لبد، تشبث	
 musk	noun	مسك	
 ancestor	noun	سلف، أب، جد	
@@ -13385,14 +13365,12 @@ converse	verb	تخاطب
 gradient	noun	تدرج	
 wharf	noun	رصيف	
 sweetness	noun	حلاوة	/ˈswiːtnəs/
-fart quietly	verb	فسا	
 injunction	noun	وصية	
 formulation	noun	مستحضر، لفظ	
 hysterical	adj	هستيري	
 bone marrow	noun	نخاع	
 pickles	noun	كبيس، عشار	
 a stew	noun	سليقة	
-tit	noun	ضرع، قرقف	
 eleventh	adj	حادي عشر	
 eighteenth	adj	ثامن عشر	
 squat	verb	ربض، جثم، قرفص	
@@ -13437,7 +13415,7 @@ scalp	noun	فروة الرأس	/skælp/
 thug	noun	بلطجي	/θʌɡ/
 nobility	noun	خطر، نبل، شخصية	
 slit	verb	بط، حز، بحر	
-aperture	noun	خوخة، فرج، جحر	
+aperture	noun	خوخة، جحر	
 nano-	adj	قزيمي	
 taboo	adj	حرم	
 coupling	noun	تعشيقة، ازدواج، قران	
@@ -13453,7 +13431,7 @@ make moroccan	verb	مغرب
 black-eyed peas	noun	لوبيا	
 be unmarried	verb	عزب	
 mermaid	noun	خيلان، ابنة البحر، عروسة البحر	
-natural disposition	noun	خلق، عتر، شيمة	
+natural disposition	noun	خلق، شيمة	
 unmarried	adj	أعزب، وحداني	
 breadth	noun	عرض	
 moroccan	adj	مغربي	
@@ -13524,7 +13502,6 @@ tram	noun	ترام
 raft	noun	طوف، رمث، قارب مطاطي	/ɹɑːft/
 bondage	noun	رق	
 detachment	noun	فريق، انقلاع، عزلة	
-masturbation	noun	عادة سرية، استمناء، العادة السرية	/ˌmæstəˈbeɪʃ(ə)n/
 statesman	noun	سياسي	
 be obscene	verb	فحش	
 compose	verb	ركب، لحن، صف	
@@ -13601,7 +13578,7 @@ durability	noun	ثبات، متانة
 sew	verb	خاط، خيط، درز	/səʊ/
 prosper	verb	عمر، نجب	
 mould	noun	قالب، تعفن	
-nipple	noun	حلم	
+nipple	noun	حلمة	
 piston ring	noun	وردة	
 stump	noun	قطعة، قطع، جذمور	
 boon	noun	رزق	
@@ -13695,7 +13672,6 @@ cause bitterness	verb	مرمر
 dusk	noun	غسق، عشاء	
 be everlasting	verb	خلد	
 make everlasting	verb	خلد	
-male masturbation	noun	استمناء	
 humble oneself	verb	تل، اخرنمس، تمرمغ	
 sapphire	noun	ياقوت	/ˈsæf.aɪ̯ə/
 sturdy	adj	راجح	
@@ -13809,7 +13785,6 @@ make creamy	verb	زبد
 manifestation	noun	تجل، تظاهر، إعراب	
 wager	verb	راهن، قدر	
 reinforcement	noun	إعزاز، سند	
-pimp	noun	قواد، عكروت	
 pouch	noun	جراب، تليس، حوصل	
 upbringing	noun	تربية	
 migrate	verb	هاجر	
@@ -13891,7 +13866,7 @@ plurality	noun	تعدد
 follow logically	verb	ترتب	
 make cultivate	verb	أزرع	
 cultivate	verb	أنمى، استصلح، فلح	
-illegitimate child	noun	نغل	
+illegitimate child	noun	ابن غير شرعي	
 elegance	noun	طيارة، طلاوة، أناقة	
 broom	noun	جولق، مقشة، مكنسة	/bɹuːm/
 merlin	noun	زرق، يؤيؤ	
@@ -13948,7 +13923,7 @@ filth	noun	قذارة، نجس، نجاسة
 populous	adj	آهل، عامر، أغن	
 a genie	noun	جن	
 agile	adj	نبض، هفاف، فاره	
-adultery	noun	عهر، خيانة زوجية، زنى	
+adultery	noun	زنا، خيانة زوجية	
 torso	noun	جسمان، بدن	
 cucumber	noun	خيار	
 crook	verb	لفت، عوج	
@@ -14199,7 +14174,7 @@ cutler	noun	سكان، سكاكيني
 deceive	verb	غر، خبب، خدع	
 lash	verb	جلد	
 caterpillar	noun	يسروع، دودة فراشة	
-semen	noun	لقاح	
+semen	noun	سائل منوي	
 misdemeanor	noun	جناح	
 downright	adj	مطلق	
 inquire into	verb	استكشف، تحرى	
@@ -14376,7 +14351,7 @@ soften	verb	لطف، لين، رخم
 torment	verb	عذب، لاع، أكل	
 an itch	noun	حكة	
 tyrant	noun	طاغية، جبار، فرعون	
-commit adultery	verb	زنى، عهر، أفجر	
+commit adultery	verb	زنى	
 decorate	verb	زين، حلى، زوق	
 be withheld	verb	قوي	
 apron	noun	مريلة، مريول، فوطة	
@@ -14533,7 +14508,6 @@ talk heresy	verb	هرطق
 fostering	noun	احتضان	
 agitated in	verb	شاظ	
 graphite	noun	غرافيت	
-nigger	noun	زنجي، أسود	/ˈnɪɡə(ɹ)/
 pip	noun	عجمة، عجم	/pɪp/
 pancake	noun	فطيرة	/ˈpæn.keɪk/
 cardinal virtues	noun	الفضائل الرئيسية	
@@ -14735,7 +14709,7 @@ supervise	verb	حافظ، أشرف، شارف
 mamma	noun	بز	
 miscarriage	noun	خداج، إجهاض، طرح	
 photon	noun	فوتون	
-shred	noun	فتة، شلو، شرموطة	
+shred	noun	فتة، شلو	
 melon	noun	حدج، بطيخ، شهد	
 make manic	verb	هوس	
 giraffe	noun	زرافة	
@@ -14808,9 +14782,8 @@ german measles	noun	حميراء
 continual criticism	noun	تعييب	
 consider negligent	verb	أغفل	
 oriental beetle	noun	خنفساء شرقية	
-fag	noun	لوطي، زامل، مخنث	/fæɡ/
 oblivion	noun	نسيان	/əˈblɪviːən/
-be startled	verb	بحر	
+be startled	verb	فزع	
 muzzle	noun	حجام، كمامة، فم	
 pious	adj	بر، دين، ورع	
 instruct	verb	علم، فقه، أفهم	
@@ -15061,7 +15034,7 @@ recollection	noun	ذكرى، ذكر، تذكر
 eyesight	noun	نظر	
 recite	verb	تلا، سمع، روى	
 reckoning	noun	حسب، احتساب، ديوان	
-committing adultery	noun	فجر	
+committing adultery	noun	زنا	
 misled	adj	مغرور	
 seasoning	noun	أبزار، بهار	
 conduit	noun	مصرف، قادوس	
@@ -15249,8 +15222,8 @@ remuneration	noun	شكم، ثواب
 sunken	adj	غائر، غارق	
 railing	noun	عريش، دالية	
 electrician	noun	كهربائي	
-a mercenary	noun	داعر، عاهر	
-brothel	noun	مبغى، ماخور، كرخانة	
+a mercenary	noun	مرتزق	
+brothel	noun	مبغى	
 penetrated	adj	مخترق	
 paternal	adj	أبوي	/pəˈtɜː.nəl/
 fetal membrane	noun	سابياء	
@@ -15316,7 +15289,7 @@ be pessimistic	verb	تشاءم
 phosphorus	noun	فسفور	/ˈfɒs.fə.ɹəs/
 submissive	adj	طيع، خضوع، خاضع	
 prodigy	noun	آية	
-anus	noun	است، شرج، سرم	/ˈeɪ.nəs/
+anus	noun	شرج	/ˈeɪ.nəs/
 widen	verb	عرض، انفهق	
 albanian	adj	ألباني	
 albanian	noun	ألباني	
@@ -15459,7 +15432,7 @@ peeling off	noun	تقشر
 become estranged	verb	انتأى	
 secluded	adj	منزو	
 estranged	adj	متقاطع	
-drugged	adj	مسطول	
+drugged	adj	مخدَّر	
 softened	adj	مخفف	
 bee orchid	noun	حاجبية	
 umbrella wasp	noun	زرقطة	
@@ -15625,7 +15598,7 @@ ache violently	verb	ضرب
 compost	noun	زبل	
 call feeble	verb	خور	
 black bile	noun	سوداء	
-genitals	noun	عورات، عورة	
+genitals	noun	أعضاء تناسلية	
 jingle	verb	صل، قرع	
 crafty	adj	حول، مكار	
 prolong	verb	أطال	
@@ -15868,7 +15841,7 @@ receptor antagonist	noun	مناهضة
 caricature	noun	كاريكاتير	
 Bosnian	noun	بوسني، بوسنية	/ˈbɒzni.ən/
 stagnation	noun	ركود	/stæɡˈneɪʃn̩/
-testicles	noun	أنثى	
+testicles	noun	خصيتان	
 drinker	noun	شارب	
 slant	verb	حرف	
 a vulture	noun	نسر	
@@ -15884,7 +15857,6 @@ be sleepless	verb	أرق
 make sleepless	verb	أرق، آرق	
 arduous	adj	شاق	
 household utensils	noun	ثم	
-masturbate	verb	استمنى، مارس العادة السرية	/ˈmæ.stə.beɪt/
 grievous	adj	فاحش، فاجع، أليم	
 passover	noun	فصح، الفاسخ، عيد الفصح	
 bruise	noun	رضة، كدمة	
@@ -15925,7 +15897,6 @@ something fermented	noun	خمير
 vulture	noun	أنوق	
 pant	verb	لهث	
 be repulsive	verb	فظع	
-pornographic	adj	خلاعي، إباحي	
 menacing	adj	مهدد	
 be demolish	verb	ثلم	
 give respite	verb	أرجأ	
@@ -17073,7 +17044,7 @@ varnish	noun	ورنيش، لك، دهان	/ˈvɑː(ɹ)nɪʃ/
 preclude	verb	حرم	
 slaughtering	noun	ذبح، ذكاة	
 mariner	noun	ملاح، نوتي	
-cuttings	noun	عضد، قصاصة، شرموطة	
+cuttings	noun	عضد، قصاصة	
 alienate	verb	خسر، أسحق، نفر	
 wag	verb	نغض، أنغض، لعب	
 erode	verb	أكل، ائتكل	
@@ -17329,8 +17300,6 @@ sharp sabre	noun	حسام
 gingerbread palm	noun	مقل	
 instill	verb	دسس	
 wild bovine	noun	أخنس	
-large-breasted	adj	ثدياء	
-full-breasted	adj	ثدياء	
 buoy	noun	شمندورة، عوامة	/ˈbɔɪ/
 savory	noun	ندغ	
 succulent	adj	دسم	
@@ -17592,7 +17561,6 @@ antithesis	noun	عكس، نقيض
 workman	noun	عامل، صانع	
 prune	verb	جز، زبر، كسح	
 persevere	verb	دأب، ثابر، تصبر	
-sodomy	noun	لواط	
 luster	verb	سنا	
 luster	noun	سنا	
 radiate	verb	نور، أشع	
@@ -17716,7 +17684,6 @@ repeat rhyming	verb	واطأ
 llama	noun	لاما	
 impure water	noun	حثرب	
 muttering	verb	غمغمة	
-wanker	noun	ممارس العادة السرية	/ˈwæŋkə/
 lightsaber	noun	سيف الضوء	/ˈlaɪtˌseɪ.bə(ɹ)/
 loudspeaker	noun	محول طاقة، مجهار، سماعة	/laʊdˈspiːkə/
 anomalous	adj	شاذ	
@@ -18122,7 +18089,7 @@ marmalade	noun	تطلي
 desert papyrus	noun	كولان	
 lamenting	adj	شج	
 fatherhood	noun	أبوة	
-retardation	noun	كلة	
+retardation	noun	تأخر	
 oar	noun	مقذاف	
 inflexible	adj	صارم	
 calmness	noun	دعة، طمأنينة	
@@ -18239,7 +18206,7 @@ be prim	verb	تزمت
 prim	adj	متزمت	
 sop	verb	تصبب	
 glistening	adj	نضر	
-perversion	noun	إلحاد، فساد	
+perversion	noun	انحراف، فساد	
 undress	verb	شلح، عري	
 gash	noun	فلة	
 leek	noun	كراث	
@@ -18487,7 +18454,7 @@ stencil	noun	روسم
 decayed	adj	رميم، متآكل	
 earthen	noun	حزفي	
 malaise	noun	توعك، علز	/məˈleɪz/
-testicle	noun	بيضة	
+testicle	noun	خصية	
 suffer indigestion	verb	تخم، وخم، تنخ	
 foal	noun	مهر، فلو	
 pimple	noun	بثرة، نبخ، سعفة	
@@ -18638,7 +18605,7 @@ salve	noun	دم
 lengthen	verb	متر، طول، أطال	
 scold	verb	بهدل، زبر، شطف	
 ascetic	noun	زاهد، ناسك	
-urinate	verb	شخ، بال، بول	
+urinate	verb	بال، تبول	
 mallard	noun	بركة، علجوم	
 girdle	noun	كمر، زنار، حقاب	
 toothpick	noun	خلة، خلال	
@@ -18936,7 +18903,7 @@ overcoat	noun	معطف
 rampart	noun	متراس	
 wart	noun	ثؤلول	
 debauchery	noun	فجور، إغواء، فسوق	/dɪˈbɔː.t͡ʃə.ɹi/
-scoundrel	noun	وغد، عكروت	
+scoundrel	noun	وغد	
 angina	noun	ذبحة، خناق	
 be tawny	verb	صحر	
 parietal bone	noun	عظم جداري	
@@ -19092,7 +19059,7 @@ affluence	noun	رغد، رفاهة، مال
 apricots	noun	مشمش، برقوق	
 sanguine	adj	قرمزي	
 drunkard	noun	شراب، خمير	
-vulva	noun	حر، فرج	
+vulva	noun	فرج	
 oppressor	noun	طاغية، جبار	
 jewry	noun	يهود	
 squander	verb	بدد، ضيع، أضاع	
@@ -19152,7 +19119,6 @@ scurvy	noun	جرب، إسقربوط
 continuance	noun	تماد، مواصلة، بقاء	
 baboon	noun	رباح، ميمون	
 emaciated	adj	شاحب، معروق	
-molest	verb	كلف	
 celibate	noun	بكر	
 hurrying	adj	مسرع	
 subjugation	noun	تسخير، إخضاع	
@@ -19240,7 +19206,7 @@ herder	noun	راع
 loathsome	adj	كره، سافل	
 look sullen	verb	بسر	
 nettle tree	noun	ميس، قيقب	
-fornication	noun	عهر، زنى، زناء	
+fornication	noun	زنا	
 placard	noun	أفيش، معلقة	
 omniscient	adj	عليم	
 comprehensible	adj	مفهوم، معقول	
@@ -19315,7 +19281,7 @@ communique	noun	مكاتبة
 elation	noun	نشوة	
 sorrowful	adj	محزن، حزن، حزين	/ˈsɔɹoʊfəl/
 pot-bellied	adj	بطن	
-fluorine	noun	فلور	/ˈflʊ(ə)ɹˌin
+fluorine	noun	فلور	/ˈflʊ(ə)ɹˌin/
 woolen	adj	صوفي	
 wiretapping	noun	تنصت	
 envisage	verb	توهم	
@@ -19529,7 +19495,6 @@ be unadulterated	verb	خلص
 swindle	verb	غبن، خلس	
 stratum	noun	طبقة	
 skewer	noun	سيخ	
-wench	noun	مومس، مومسة	
 be disobedient	verb	تمرد	
 ladybug	noun	دعسوقة	
 fingertip	noun	أنملة	
