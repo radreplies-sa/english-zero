@@ -103,7 +103,7 @@ class _ShellState extends ConsumerState<Shell> {
   @override
   Widget build(BuildContext context) {
     final due = ref.watch(appProvider).due;
-    const pages = [HomeTab(), ReviewTab(), PracticeTab(), ExamPrepTab(), ProfileTab()];
+    const pages = [HomeTab(), ReviewTab(), PracticeTab(), DictionaryTab(), ExamPrepTab(), ProfileTab()];
     return Scaffold(
       appBar: AppBar(title: const Text('English من الصفر'), actions: [
         IconButton(
@@ -134,6 +134,7 @@ class _ShellState extends ConsumerState<Shell> {
               icon: Badge(isLabelVisible: due > 0, label: Text('$due'), child: const Icon(Icons.replay)),
               label: 'مراجعة'),
           const NavigationDestination(icon: Icon(Icons.extension), label: 'تدريب'),
+          const NavigationDestination(icon: Icon(Icons.menu_book), label: 'القاموس'),
           const NavigationDestination(icon: Icon(Icons.school), label: 'IELTS'),
           const NavigationDestination(icon: Icon(Icons.person), label: 'ملفي'),
         ],

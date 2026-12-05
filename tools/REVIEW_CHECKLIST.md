@@ -126,3 +126,4 @@ Legend: DONE / NOT REAL / OPEN (v0.4)
 
 ## v0.4.9
 - Dictionary: Gemini points checked. Same word+POS conflicts: none exist (drunkard, oppressor, outcast have different POS). Real: wrong drunkard gloss and 8 odd glosses fixed (lightsaber, tumbler, feed, nourish, supply, outcast, oppressor adj): DONE
+- Dictionary tab added to the bottom navigation (6 tabs); 57 double-space headwords fixed; sewage/longevity/harmless fixed; 7 truncated "a <adjective>" fragment rows removed; "a/an" headwords kept (326, not 79, searchable as is): DONE
