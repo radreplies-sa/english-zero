@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
@@ -21,7 +22,9 @@ class ReminderService {
           settings: const InitializationSettings(
               android: AndroidInitializationSettings('@mipmap/ic_launcher')));
       _init = true;
-    } catch (_) {}
+    } catch (e) {
+      debugPrint('reminders init failed: $e');
+    }
   }
 
   Future<bool> requestPermission() async {

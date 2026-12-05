@@ -48,7 +48,7 @@ class HomeTab extends ConsumerWidget {
         final done = notifier.unitPassed(u);
         final offset = sin(myIdx * 0.9) * 36;
         items.add(Padding(
-          padding: EdgeInsets.only(top: 14, left: 40 + offset, right: 40 - offset),
+          padding: EdgeInsetsDirectional.only(top: 14, start: 40 + offset, end: 40 - offset),
           child: Center(
             child: _node(context, ref, u, unlocked, done),
           ),
@@ -88,7 +88,8 @@ class HomeTab extends ConsumerWidget {
     for (var i = 0; i < units.length; i++) {
       final u = units[i];
       if (!n.unitUnlocked(i) || n.unitPassed(u)) continue;
-      final lv = repo.levels[u.level]!;
+      final lv = repo.levels[u.level];
+      if (lv == null) continue;
       final fac = ExerciseFactory(lv.words, lv.sents);
       for (final l in u.lessons) {
         if (n.lessonDone(l)) continue;
@@ -140,12 +141,12 @@ class HomeTab extends ConsumerWidget {
       if (left == 0) break;
       final go = await showDialog<bool>(
           context: c,
-          builder: (_) => AlertDialog(
+          builder: (dc) => AlertDialog(
                 title: const Text('أحسنت!'),
-                content: Text('بقي نحو $left دقيقة على هدف اليوم. نكمل بالدرس التالي؟'),
+                content: Text('تبقّت نحو $left دقيقة على هدف اليوم. هل نكمل بالدرس التالي؟'),
                 actions: [
-                  TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('كفاية اليوم')),
-                  FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('نكمل')),
+                  TextButton(onPressed: () => Navigator.pop(dc, false), child: const Text('كفاية اليوم')),
+                  FilledButton(onPressed: () => Navigator.pop(dc, true), child: const Text('نكمل')),
                 ],
               ));
       if (go != true) break;
@@ -214,7 +215,7 @@ class HomeTab extends ConsumerWidget {
               style: const TextStyle(fontSize: 16, color: Colors.white, fontWeight: FontWeight.w700)),
         ]),
         const SizedBox(height: 12),
-        Text('هدف اليوم: ${app.todayXp} / ${app.goal} نقطة',
+        Text('نقاط اليوم: ${app.todayXp} / ${app.goal}',
             style: const TextStyle(color: Colors.white, fontSize: 15)),
         const SizedBox(height: 6),
         ClipRRect(
@@ -255,6 +256,7 @@ class HomeTab extends ConsumerWidget {
             child: Text(u.title,
                 textAlign: TextAlign.center,
                 maxLines: 2,
+                overflow: TextOverflow.ellipsis,
                 style: TextStyle(fontWeight: FontWeight.w700, color: cs.onSurface))),
         if (unlocked) Text('$doneLessons/${u.lessons.length}', style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant)),
       ]),

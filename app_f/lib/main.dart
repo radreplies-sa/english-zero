@@ -22,7 +22,9 @@ Future<void> main() async {
   try {
     db = await AppDb.open();
     repo = await ContentRepo.load();
-    await loadPics();
+    try {
+      await loadPics();
+    } catch (_) {} // pictures are optional; the app works without them
   } catch (e) {
     runApp(const MaterialApp(
         home: Scaffold(
@@ -30,7 +32,7 @@ Future<void> main() async {
                 child: Padding(
                     padding: EdgeInsets.all(24),
                     child: Text(
-                        'تعذر تشغيل التطبيق. أعد تشغيله، وإن تكرر ذلك فأعد تثبيته (تقدمك محفوظ على الجهاز ما لم تحذف بيانات التطبيق).',
+                        'تعذر تشغيل التطبيق. أعد تشغيله، وإذا استمرت المشكلة فتحقق من مساحة التخزين أو أعد تثبيت التطبيق (تقدمك محفوظ على الجهاز ما لم تُحذف بيانات التطبيق).',
                         textAlign: TextAlign.center,
                         style: TextStyle(fontSize: 18)))))));
     return;
@@ -75,7 +77,12 @@ class _EnglishAppState extends ConsumerState<EnglishApp> with WidgetsBindingObse
   void didChangeAppLifecycleState(AppLifecycleState st) {
     foreground = st == AppLifecycleState.resumed;
     if (foreground && ready) {
-      ref.read(appProvider.notifier).refresh().then((_) => ref.read(appProvider.notifier).rearmReminders());
+      () async {
+        try {
+          await ref.read(appProvider.notifier).refresh();
+          await ref.read(appProvider.notifier).rearmReminders();
+        } catch (_) {}
+      }();
     }
   }
 

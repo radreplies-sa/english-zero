@@ -5,7 +5,7 @@ void main() {
   test('effective minutes and intensive', () {
     expect(effectiveMinutes(20, false), 20);
     expect(effectiveMinutes(20, true), 30);
-    expect(effectiveMinutes(15, true), 23);
+    expect(effectiveMinutes(15, true), 25);
   });
   test('remaining and progress', () {
     expect(remainingMinutes(20, 0), 20);

@@ -49,7 +49,7 @@ class SettingsPage extends ConsumerWidget {
         const Divider(),
         ListTile(
             title: const Text('الهدف اليومي'),
-            subtitle: Text('${app.goal} نقطة خبرة'),
+            subtitle: const Text('هدف ثانوي للنقاط (الهدف الرئيسي بالدقائق)'),
             trailing: DropdownButton<int>(
               value: [20, 50, 100, 150].contains(app.goal) ? app.goal : 50,
               items: const [
@@ -62,7 +62,7 @@ class SettingsPage extends ConsumerWidget {
             )),
         ListTile(
             title: const Text('هدف الدراسة اليومي بالدقائق'),
-            subtitle: Text('${app.goalMinutes} دقيقة فعلية يومياً'),
+            subtitle: Text('${app.goalMinutes} دقيقة فعلية يومياً${app.intensive ? ' (مكثف)' : ''}'),
             trailing: DropdownButton<int>(
               value: minuteGoals.contains(app.minutesGoal) ? app.minutesGoal : 20,
               items: [
@@ -173,7 +173,7 @@ class AboutPage extends ConsumerWidget {
             '• ترتيب الكلمات حسب الشيوع: مكتبة wordfreq (Apache 2.0، بيانات بمصادر مفتوحة).\n\n'
             '• الدروس والقواعد والتمارين والمفردات المصنفة بالمواضيع: محتوى أصلي كُتب لهذا التطبيق.\n\n'
             '• النطق يستخدم صوت الإنجليزية المثبت في هاتفك (محرك تحويل النص إلى كلام)، ويعمل دون إنترنت إذا كان صوت الإنجليزية محمّلاً.\n\n'
-            'القاموس قد يحتوي على معانٍ غير دقيقة في بعض الكلمات النادرة. الدروس مصحّحة أكثر منه.'),
+            'القاموس قد يحتوي على معانٍ غير دقيقة في بعض الكلمات النادرة. والدروس مراجعة ومصححة بدرجة أكبر من القاموس.'),
       ]),
     );
   }

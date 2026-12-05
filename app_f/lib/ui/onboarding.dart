@@ -15,7 +15,7 @@ class OnboardingPage extends ConsumerStatefulWidget {
 class _OnboardingPageState extends ConsumerState<OnboardingPage> {
   int step = 0;
   String levelChoice = 'A1';
-  int goal = 50;
+  int goal = 20; // minutes per day
   TimeOfDay time = const TimeOfDay(hour: 20, minute: 0);
   bool remind = true;
 
@@ -50,7 +50,8 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
   Future<void> _finish() async {
     final n = ref.read(appProvider.notifier);
     await n.setKv('start', '${_startIndex(levelChoice)}');
-    await n.setKv('goal', '$goal');
+    await n.setKv('mg', '$goal');
+    await n.setKv('goal', '${goal * 3}'); // XP goal follows the minutes goal
     await n.setKv('rh', '${time.hour}');
     await n.setKv('rm', '${time.minute}');
     await n.setKv('remind', remind ? '1' : '0');
@@ -89,7 +90,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
           const SizedBox(height: 14),
           const Text('أو اختر مستواك بنفسك:'),
           const SizedBox(height: 8),
-          Wrap(spacing: 8, children: [
+          Wrap(spacing: 8, runSpacing: 8, children: [
             for (final c in levelCodes)
               ChoiceChip(
                   label: Text('$c ${levelNamesAr[c]}'),
@@ -108,10 +109,10 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
           Text('كم تريد أن تتعلم يومياً؟', style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 10),
           for (final g in const [
-            [20, 'خفيف · 5 دقائق'],
-            [50, 'عادي · 10 دقائق'],
-            [100, 'جاد · 20 دقيقة'],
-            [150, 'مكثف · 30 دقيقة'],
+            [10, 'خفيف · 10 دقائق'],
+            [20, 'عادي · 20 دقيقة'],
+            [30, 'جاد · 30 دقيقة'],
+            [60, 'مكثف · ساعة'],
           ])
             Card(
               color: goal == g[0] ? cs.primaryContainer : null,

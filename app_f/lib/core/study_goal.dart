@@ -1,9 +1,9 @@
 /// Pure helpers for the daily study-time goal. No Flutter, no storage, so they are unit tested.
 const minuteGoals = [10, 15, 20, 30, 50, 60];
 
-/// Intensive mode raises the goal by half (20 -> 30, 60 -> 90).
+/// Intensive mode raises the goal by half (20 -> 30, 60 -> 90), rounded to a multiple of 5.
 int effectiveMinutes(int minutes, bool intensive) =>
-    intensive ? (minutes * 3 / 2).round() : minutes;
+    intensive ? ((minutes * 3 / 2) / 5).round() * 5 : minutes;
 
 /// Whole minutes still to study today (never negative).
 int remainingMinutes(int goalMinutes, int secondsToday) {
