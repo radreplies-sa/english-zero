@@ -13,6 +13,7 @@ import 'package:english_zero/main.dart';
 import 'package:english_zero/state.dart';
 
 Future<void> font(String fam, List<String> files) async {
+  if (!files.any((f) => File(f).existsSync())) return;
   final l = FontLoader(fam);
   for (final f in files) {
     if (!File(f).existsSync()) continue;
@@ -52,6 +53,7 @@ void main() {
           child: const EnglishApp())));
       await t.runAsync(() => Future.delayed(const Duration(milliseconds: 500)));
       await t.pump(const Duration(milliseconds: 300));
+      await t.pump(const Duration(seconds: 5)); // let the welcome note finish
     }
     await boot();
     await shot('onboarding');
