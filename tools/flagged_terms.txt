@@ -1,0 +1,14 @@
+# One term per line. en: matches whole English headwords. ar: matches Arabic gloss items. Review hits by hand; clinical words are allowed.
+en:fuck
+en:shit
+en:cunt
+en:whore
+en:slut
+en:nigger
+en:bastard
+en:bullshit
+en:pornography
+en:masturbation
+ar:شرموطة
+ar:قحبة
+ar:ابن الكلب
