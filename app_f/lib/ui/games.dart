@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import '../core/exercises.dart';
@@ -89,6 +90,11 @@ class _MemoryGameState extends ConsumerState<MemoryGamePage> {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
+    if (cards.isEmpty) {
+      return Scaffold(
+          appBar: AppBar(title: const Text('لعبة الذاكرة')),
+          body: const Center(child: Text('تعذر تحميل الصور')));
+    }
     final won = matched.length == cards.length;
     return Scaffold(
       appBar: AppBar(title: const Text('لعبة الذاكرة')),
@@ -172,9 +178,15 @@ class _SpeedRoundState extends ConsumerState<SpeedRoundPage> {
     super.dispose();
   }
 
+  final _rnd = Random();
+  String lastWord = '';
+  String note = '';
+
   void _next() {
-    final w = words[DateTime.now().microsecondsSinceEpoch % words.length];
-    cur = (DateTime.now().millisecond.isEven) ? f.mcqEnAr(w, '') : f.mcqArEn(w, '');
+    var w = words[_rnd.nextInt(words.length)];
+    if (w.en == lastWord) w = words[_rnd.nextInt(words.length)];
+    lastWord = w.en;
+    cur = _rnd.nextBool() ? f.mcqEnAr(w, '') : f.mcqArEn(w, '');
   }
 
   void _start() {
@@ -244,7 +256,9 @@ class _SpeedRoundState extends ConsumerState<SpeedRoundPage> {
                         child: Text(cur!.text ?? '',
                             textAlign: TextAlign.center,
                             style: const TextStyle(fontSize: 34, fontWeight: FontWeight.w800))),
-                    const SizedBox(height: 24),
+                    const SizedBox(height: 10),
+                    Center(child: Text(note, style: const TextStyle(fontSize: 18))),
+                    const SizedBox(height: 10),
                     for (var i = 0; i < cur!.options.length; i++)
                       Padding(
                         padding: const EdgeInsets.only(bottom: 10),

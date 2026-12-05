@@ -37,6 +37,7 @@ class _EnglishAppState extends ConsumerState<EnglishApp> {
   void initState() {
     super.initState();
     ref.read(appProvider.notifier).refresh().then((_) {
+      if (!mounted) return;
       ref.read(speechProvider).baseRate = ref.read(appProvider).ttsRate;
       setState(() => ready = true);
     });

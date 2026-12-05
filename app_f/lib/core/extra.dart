@@ -18,7 +18,8 @@ Future<void> loadPics() async {
 
 /// All words of the course (optionally one level), without duplicates.
 List<Word> allWords(ContentRepo r, {String? level}) {
-  final src = level == null ? r.all : [r.levels[level]!];
+  final lv = level == null ? null : r.levels[level];
+  final src = lv == null ? r.all : [lv];
   final seen = <String>{};
   final out = <Word>[];
   for (final l in src) {

@@ -114,7 +114,13 @@ class ExerciseFactory {
       topic: topic,
       hint: w.ar);
 
-  Exercise matchSet(List<Word> ws, String topic) => Exercise(ExType.match,
+  Exercise matchSet(List<Word> input, String topic) {
+    final seen = <String>{};
+    final ws = [for (final w in input) if (seen.add(w.ar)) w]; // unique meanings
+    return _matchSet(ws, topic);
+  }
+
+  Exercise _matchSet(List<Word> ws, String topic) => Exercise(ExType.match,
       prompt: 'وصّل كل كلمة بمعناها',
       pairs: [for (final w in ws) [w.en, w.ar]],
       topic: topic);

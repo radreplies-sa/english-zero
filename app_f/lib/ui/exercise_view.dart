@@ -31,6 +31,7 @@ class _ExerciseViewState extends ConsumerState<ExerciseView> {
   bool listening = false;
   bool sttOk = true;
   int score = 0;
+  Timer? _listenTimer;
 
   Exercise get ex => widget.ex;
 
@@ -51,6 +52,7 @@ class _ExerciseViewState extends ConsumerState<ExerciseView> {
 
   @override
   void dispose() {
+    _listenTimer?.cancel();
     ctrl.dispose();
     super.dispose();
   }
@@ -499,7 +501,8 @@ class _ExerciseViewState extends ConsumerState<ExerciseView> {
         if (done) listening = false;
       });
     });
-    Timer(const Duration(seconds: 14), () {
+    _listenTimer?.cancel();
+    _listenTimer = Timer(const Duration(seconds: 14), () {
       if (mounted && listening) setState(() => listening = false);
     });
   }
