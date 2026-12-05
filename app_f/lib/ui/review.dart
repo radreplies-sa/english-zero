@@ -39,8 +39,8 @@ class _ReviewTabState extends ConsumerState<ReviewTab> {
     await ref.read(dbProvider).gradeCard(c.id, q);
     await ref.read(dbProvider).addXp(q >= 3 ? 3 : 1);
     reviewed++;
+    await ref.read(appProvider.notifier).refresh(); // keeps the due badge correct even on early exit
     if (i + 1 >= cards!.length) {
-      await ref.read(appProvider.notifier).refresh();
       setState(() => cards = []);
     } else {
       setState(() {

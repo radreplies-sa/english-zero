@@ -1,8 +1,7 @@
 """Second pass: replace unsuitable word example sentences with clean ones containing the same word (or blank them)."""
 import json,re,sys
-src=open('audit_content.py').read()
-exec("import re\n"+src.split("APPLY=")[0].split("import json,re,sys,collections")[-1])
-exec("BAD_EN=re.compile("+src.split("BAD_EN=re.compile(")[1].split("# nationality")[0].split("\nNAT")[0]+"\nNAT"+src.split("\nNAT")[1].split("def fix")[0]+"\ndef bad"+src.split("def bad")[1].split("tot=collections")[0])
+import collections
+from audit_content import BAD_EN, NAT, JUDGE, bad
 L=['A1','A2','B1','B2','C1','C2']
 D={lv:json.load(open(f'../app_f/assets/content/{lv}.json')) for lv in L}
 clean=[]

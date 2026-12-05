@@ -32,30 +32,35 @@ def bad(en,ar):
     if re.search(r'(.)\1{3,}',ar): return 'ar-repeat'
     if ne>16: return 'long'
     return None
-tot=collections.Counter();drops=collections.defaultdict(list);minl=[]
-for lv in ['A1','A2','B1','B2','C1','C2']:
-    p=f'../app_f/assets/content/{lv}.json'; d=json.load(open(p))
-    for un in d['units']:
-        for l in un['lessons']:
-            for key in ('s','w'):
-                if key not in l: continue
-                keep=[]
-                for it in l[key]:
-                    if key=='s': r=bad(it['en'],it['ar'])
-                    else: r=None
-                    if r: tot[r.split(':')[0] if ':' in r else r]+=1; drops[lv].append((key,r,it.get('en'),it.get('ar')))
-                    else:
-                        if key=='s':
-                            n=fix(it['en'],it['ar'])
-                            if n!=it['ar']: tot['fixed']+=1; it['ar']=n
-                        keep.append(it)
-                if key=='s' and len(keep)<3: minl.append((lv,un['id'],len(l[key]),len(keep)))
-                if APPLY and (key=='w' or len(keep)>=3): l[key]=keep
-                elif APPLY: print('KEEP ALL (too few):',lv,un['id'])
-    if APPLY: json.dump(d,open(p,'w'),ensure_ascii=False,indent=None,separators=(',',':'))
-print(tot)
-for lv,v in drops.items(): print(lv,len(v))
-print('lessons that would fall under 4 sentences:',minl[:20],len(minl))
-import random;random.seed(1)
-for lv,v in drops.items():
-    for x in random.sample(v,min(5,len(v))): print(lv,x)
+def main():
+    tot=collections.Counter();drops=collections.defaultdict(list);minl=[]
+    for lv in ['A1','A2','B1','B2','C1','C2']:
+        p=f'../app_f/assets/content/{lv}.json'; d=json.load(open(p))
+        for un in d['units']:
+            for l in un['lessons']:
+                for key in ('s','w'):
+                    if key not in l: continue
+                    keep=[]
+                    for it in l[key]:
+                        if key=='s': r=bad(it['en'],it['ar'])
+                        else: r=None
+                        if r: tot[r.split(':')[0] if ':' in r else r]+=1; drops[lv].append((key,r,it.get('en'),it.get('ar')))
+                        else:
+                            if key=='s':
+                                n=fix(it['en'],it['ar'])
+                                if n!=it['ar']: tot['fixed']+=1; it['ar']=n
+                            keep.append(it)
+                    if key=='s' and len(keep)<3: minl.append((lv,un['id'],len(l[key]),len(keep)))
+                    if APPLY and (key=='w' or len(keep)>=3): l[key]=keep
+                    elif APPLY: print('KEEP ALL (too few):',lv,un['id'])
+        if APPLY: json.dump(d,open(p,'w'),ensure_ascii=False,indent=None,separators=(',',':'))
+    print(tot)
+    for lv,v in drops.items(): print(lv,len(v))
+    print('lessons that would fall under 4 sentences:',minl[:20],len(minl))
+    import random; random.seed(1)
+    for lv,v in drops.items():
+        for x in random.sample(v,min(5,len(v))): print(lv,x)
+
+
+if __name__ == '__main__':
+    main()

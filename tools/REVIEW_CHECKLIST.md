@@ -1,4 +1,4 @@
-# Review checklist (Gemini reviews #1-#5), status as of v0.4.4 build
+# Review checklist (Gemini reviews #1-#5), status as of v0.4.5 build
 Legend: DONE / NOT REAL / OPEN (v0.4)
 
 ## #1 gap list
@@ -104,3 +104,8 @@ Legend: DONE / NOT REAL / OPEN (v0.4)
 - Dictionary glosses for very common words: DONE (about 150 hand-written entries for ~130 common words in tools/dict_overrides.tsv replace the raw Wiktionary rows; rest of the dictionary is still raw Wiktionary)
 - prep.json strategy truncated: NOT REAL (the sample file was cut by my sampling script; all 8 entries are complete; test added)
 - Arabic sentences: DONE (best friend, TV sets, stray ىَ forms, 9 missing/wrong ؟ or . marks); full human review of translations still OPEN
+## #13
+- Due badge refresh on early exit from review/lesson: DONE (refresh after every card grade and after intro cards are added)
+- ensureCard loop without await: DONE (sequential, awaited)
+- audit_examples.py exec: DONE (normal import; audit_content.py has a main guard)
+- docs/index.html version text 0.2.0: DONE (0.4.5)

@@ -56,10 +56,18 @@ class _LessonRunnerState extends ConsumerState<LessonRunner> {
     super.initState();
     queue = [...cfg.exercises];
     introDone = cfg.introWords.isEmpty && cfg.html.isEmpty;
+    _ensureIntroCards();
+  }
+
+  /// Adds the intro words as SRS cards one after another, then refreshes the due badge.
+  Future<void> _ensureIntroCards() async {
+    if (cfg.introWords.isEmpty) return;
     final db = ref.read(dbProvider);
+    final notifier = ref.read(appProvider.notifier);
     for (final w in cfg.introWords) {
-      db.ensureCard(w.id, w.en, w.ar, w.ex, cfg.unitId);
+      await db.ensureCard(w.id, w.en, w.ar, w.ex, cfg.unitId);
     }
+    if (mounted) await notifier.refresh();
   }
 
   Future<void> _answered(bool ok) async {
