@@ -8,15 +8,15 @@ BAD_EN=re.compile(r"\b(trump|biden|obama|putin|hitler|netanyahu|clinton|bush|sta
  r"girlfriend|boyfriend|kiss\w*|dating|bikini|lover|mistress|pregnan\w*|abortion|divorc\w*|virgin\w*|breast\w*|underwear|bra|panties|strip\w*|"
  r"die|dies|died|dead|death|dying|corpse|gun|guns|shot|shoot\w*|knife|stabbed|stabbing|stabs|war|wars|army|soldier\w*|weapon\w*|gambl\w*|casino|cigarette\w*|smok\w*|tobacco|"
  r"communis\w*|fascis\w*|dictator\w*|rude|ugly|dumb|crazy|insane|fool\w*|lazy|poor people|rich people|"
- r"chinese|japanese|thai|german|french|russian|american|indian|mexican|korean|jewish|arabs?)\b",re.I)
+ r"chinese|japanese|thai|germans?|french|russians?|americans?|indians?|mexicans?|koreans?|jewish|arabs?)\b",re.I)
 # nationality words are only dropped when paired with a judgement; handled below
-NAT=re.compile(r"\b(chinese|japanese|thai|german|french|russian|american|indian|mexican|korean|arabs?)\b",re.I)
-JUDGE=re.compile(r"\b(rude|dirty|lazy|stupid|cheap|smell\w*|so |all |always|never|why are|why do)\b",re.I)
+NAT=re.compile(r"\b(chinese|japanese|thai|germans?|french|russians?|americans?|indians?|mexicans?|koreans?|arabs?)\b",re.I)
+JUDGE=re.compile(r"\b(rude|dirty|lazy|stupid|cheap|smell\w*|so\b|all\b|always|never|why are|why do)\b",re.I)
 def fix(en,ar):
     a=ar.strip().replace(',','،').replace('?','؟').replace(';','؛')
     a=re.sub(r'\s+([؟،؛.!])',r'\1',a); a=re.sub(r'\s{2,}',' ',a)
     a=re.sub(r'[،,]+$','.',a)
-    if en.strip()[-1:] in '.?!' and a[-1:] not in '.؟!"”»':
+    if en.strip()[-1:] in '.?!' and a[-1:] not in '.؟!"”»))':
         a+= '؟' if en.strip().endswith('?') else ('!' if en.strip().endswith('!') else '.')
     return a
 def bad(en,ar):

@@ -138,14 +138,16 @@ class ExerciseFactory {
   Exercise fromQ(Q q, String topic) {
     final stem = q.q;
     final fill = stem.contains('___');
+    final opts = q.o.isEmpty ? const ['-'] : q.o;
+    final ans = q.a.clamp(0, opts.length - 1);
     return Exercise(fill ? ExType.fill : ExType.mcq,
         prompt: fill ? 'اختر الكلمة المناسبة' : 'اختر الإجابة الصحيحة',
         text: stem,
-        options: q.o,
-        answer: q.a,
+        options: opts,
+        answer: ans,
         topic: topic,
         why: fill
-            ? 'الجملة الصحيحة: ${stem.replaceFirst('___', q.o[q.a])}'
+            ? 'الجملة الصحيحة: ${stem.replaceFirst('___', opts[ans])}'
             : 'راجع شرح القاعدة في «مرجع القواعد» من تبويب تدريب.');
   }
 

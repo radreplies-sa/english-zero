@@ -394,14 +394,14 @@ class _WritingPageState extends ConsumerState<WritingPage> {
         Text('${checks.where((e) => e).length} من ${checklist.length}',
             style: const TextStyle(fontWeight: FontWeight.w700)),
         const SizedBox(height: 10),
-        if (widget.m['model'] != null)
+        if (widget.m['model'] is String && (widget.m['model'] as String).isNotEmpty)
           ExpansionTile(
             title: const Text('نموذج إجابة وتحليله', style: TextStyle(fontWeight: FontWeight.w800)),
             subtitle: const Text('اكتب إجابتك أولاً ثم قارن'),
             children: [
               Directionality(
                   textDirection: TextDirection.ltr,
-                  child: SelectableText(widget.m['model'], style: const TextStyle(fontSize: 16, height: 1.6))),
+                  child: SelectableText(widget.m['model'] as String, style: const TextStyle(fontSize: 16, height: 1.6))),
               const SizedBox(height: 10),
               const Text(
                   'لماذا هذا النموذج جيد (حسب معايير IELTS):\n'

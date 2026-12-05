@@ -1,4 +1,4 @@
-# Review checklist (Gemini reviews #1-#5), status as of v0.4.0 build
+# Review checklist (Gemini reviews #1-#5), status as of v0.4.1 build
 Legend: DONE / NOT REAL / OPEN (v0.4)
 
 ## #1 gap list
@@ -67,3 +67,10 @@ Legend: DONE / NOT REAL / OPEN (v0.4)
 ## Later suggestions
 - Content audit (v0.4): 186 sentences removed (sensitive, political, violent, off-tone), 158 Arabic punctuation fixes, 181 unsuitable word examples replaced or blanked. Sentences come from Tatoeba (CC BY 2.0); Arabic translations are community-made and were checked by rules, not by a human translator.
 - Still OPEN: idioms list, weekly challenge, visual path map, formal/informal dialogues, a human read of B2-C2 Arabic translations, real-phone testing.
+## #7 (review of v0.4.0 files)
+- audit_content.py plural nationality words, "so " pattern, closing bracket in fix(): DONE (v0.4.1; rerun changed no data)
+- fromQ guard for empty options / answer out of range: DONE (clamped)
+- alt() keeps cardId and topic: NOT REAL (alt builds through the same factory call with the same word id and topic)
+- WritingPage model must be a String: DONE (type check)
+- Daily challenges: already DONE in v0.4.0 (weekly challenge still OPEN)
+- Visual path map between units and levels: OPEN
