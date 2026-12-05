@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import '../core/content_repo.dart';
 import '../state.dart';
+import 'pron_sheet.dart';
 
 class DictionaryTab extends ConsumerStatefulWidget {
   const DictionaryTab({super.key});
@@ -78,8 +79,13 @@ class _DictionaryTabState extends ConsumerState<DictionaryTab> {
                       Text(e.pos, style: const TextStyle(fontSize: 12, color: Colors.grey)),
                     ])),
                 subtitle: Text(e.ar, style: const TextStyle(fontSize: 17)),
-                trailing: IconButton(
-                    icon: const Icon(Icons.volume_up_rounded), onPressed: () => sp.speak(e.en)),
+                trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+                  IconButton(
+                      tooltip: 'افحص نطقك',
+                      icon: const Icon(Icons.mic_rounded),
+                      onPressed: () => showPronSheet(context, e.en, ar: e.ar)),
+                  IconButton(icon: const Icon(Icons.volume_up_rounded), onPressed: () => sp.speak(e.en)),
+                ]),
               );
             },
           );

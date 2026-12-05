@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../core/exercises.dart';
 import '../services/speech.dart';
 import '../state.dart';
+import 'pron_sheet.dart';
 
 /// Shows one exercise. Calls [onDone] once with (correct) after the user
 /// pressed "تحقق" and then "متابعة".
@@ -373,6 +374,11 @@ class _ExerciseViewState extends ConsumerState<ExerciseView> {
                 child: Directionality(
                     textDirection: TextDirection.ltr,
                     child: Text('"$heard"', style: const TextStyle(fontSize: 17, fontStyle: FontStyle.italic)))),
+          if (heard.isNotEmpty)
+            TextButton.icon(
+                onPressed: () => showPronSheet(context, ex.text ?? ''),
+                icon: const Icon(Icons.spellcheck),
+                label: const Text('افحص نطقك كلمة بكلمة')),
           if (!sttOk)
             Padding(
               padding: const EdgeInsets.only(top: 12),

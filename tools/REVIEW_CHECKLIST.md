@@ -127,3 +127,9 @@ Legend: DONE / NOT REAL / OPEN (v0.4)
 ## v0.4.9
 - Dictionary: Gemini points checked. Same word+POS conflicts: none exist (drunkard, oppressor, outcast have different POS). Real: wrong drunkard gloss and 8 odd glosses fixed (lightsaber, tumbler, feed, nourish, supply, outcast, oppressor adj): DONE
 - Dictionary tab added to the bottom navigation (6 tabs); 57 double-space headwords fixed; sewage/longevity/harmless fixed; 7 truncated "a <adjective>" fragment rows removed; "a/an" headwords kept (326, not 79, searchable as is): DONE
+
+## v0.5.0
+- Pronunciation check (lib/core/pron.dart, lib/ui/pron_sheet.dart): mic in dictionary, review cards, new-word cards, speaking exercise; word-by-word green/orange/red, slow TTS, retry, Arabic feedback and tips, honest note, on-device first with opt-in online, graceful no-STT and no-permission messages; unit tests in test/pron_test.dart: DONE
+- Dictionary validation: tools/validate_dict.py plus test/dict_valid_test.dart (runs in CI): DONE
+- Dictionary: 6 more rows removed (bullshit, boner, midget, gypsy, cripple verb), 4 glosses fixed (suicide attack, terrorism, wild ass, excommunicated): DONE
+- Spelling review: commit adultery = زنى (verb) and adultery = زنا (noun) are both correct by part of speech; no change needed: DONE

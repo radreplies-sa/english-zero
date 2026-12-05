@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import '../data/db.dart';
 import '../state.dart';
+import 'pron_sheet.dart';
 
 class ReviewTab extends ConsumerStatefulWidget {
   const ReviewTab({super.key});
@@ -101,8 +102,15 @@ class _ReviewTabState extends ConsumerState<ReviewTab> {
                       textDirection: TextDirection.ltr,
                       child: Text(c.en, style: const TextStyle(fontSize: 38, fontWeight: FontWeight.w800))),
                   const SizedBox(height: 10),
-                  IconButton.filledTonal(
-                      onPressed: () => sp.speak(c.en), icon: const Icon(Icons.volume_up_rounded)),
+                  Row(mainAxisSize: MainAxisSize.min, children: [
+                    IconButton.filledTonal(
+                        onPressed: () => sp.speak(c.en), icon: const Icon(Icons.volume_up_rounded)),
+                    const SizedBox(width: 10),
+                    IconButton.filledTonal(
+                        tooltip: 'افحص نطقك',
+                        onPressed: () => showPronSheet(context, c.en, ar: shown ? c.ar : null),
+                        icon: const Icon(Icons.mic_rounded)),
+                  ]),
                   const SizedBox(height: 20),
                   if (shown) ...[
                     Text(c.ar, style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w700)),

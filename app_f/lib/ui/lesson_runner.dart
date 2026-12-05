@@ -5,6 +5,7 @@ import '../core/models.dart';
 import '../state.dart';
 import 'exercise_view.dart';
 import 'rich.dart';
+import 'pron_sheet.dart';
 
 enum RunKind { lesson, test, exam, placement }
 
@@ -197,10 +198,18 @@ class _LessonRunnerState extends ConsumerState<LessonRunner> {
                       textAlign: TextAlign.center,
                       style: const TextStyle(fontSize: 36, fontWeight: FontWeight.w800))),
               const SizedBox(height: 8),
-              IconButton.filled(
-                  iconSize: 36,
-                  onPressed: () => sp.speak(w.en),
-                  icon: const Icon(Icons.volume_up_rounded)),
+              Row(mainAxisSize: MainAxisSize.min, children: [
+                IconButton.filled(
+                    iconSize: 36,
+                    onPressed: () => sp.speak(w.en),
+                    icon: const Icon(Icons.volume_up_rounded)),
+                const SizedBox(width: 12),
+                IconButton.filledTonal(
+                    iconSize: 36,
+                    tooltip: 'افحص نطقك',
+                    onPressed: () => showPronSheet(context, w.en, ar: w.ar),
+                    icon: const Icon(Icons.mic_rounded)),
+              ]),
               const SizedBox(height: 14),
               Text(w.ar, style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w700)),
               if (w.ex.isNotEmpty) ...[

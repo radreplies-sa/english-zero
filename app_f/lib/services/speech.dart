@@ -9,6 +9,9 @@ class SpeechService {
   double baseRate = 0.34;
   bool sttAvailable = false;
   bool _sttInit = false;
+  /// Set by the screen that is listening. Receives the plugin error code (for example error_no_match).
+  void Function(String code)? onError;
+  void Function(String status)? onStatus;
 
   Future<void> _initTts() async {
     if (_ttsReady) return;
@@ -39,7 +42,8 @@ class SpeechService {
     if (_sttInit) return sttAvailable;
     _sttInit = true;
     try {
-      sttAvailable = await _stt.initialize(onError: (_) {}, onStatus: (_) {});
+      sttAvailable = await _stt.initialize(
+          onError: (e) => onError?.call(e.errorMsg), onStatus: (st) => onStatus?.call(st));
     } catch (_) {
       sttAvailable = false;
     }
@@ -49,7 +53,7 @@ class SpeechService {
   bool get listening => _stt.isListening;
 
   /// Listens once; onResult gets partial/final text.
-  Future<void> listen(void Function(String text, bool done) onResult) async {
+  Future<void> listen(void Function(String text, bool done) onResult, {bool onDevice = true}) async {
     if (!await initStt()) return;
     await _stt.listen(
       onResult: (r) => onResult(r.recognizedWords, r.finalResult),
@@ -57,7 +61,7 @@ class SpeechService {
       listenFor: const Duration(seconds: 12),
       pauseFor: const Duration(seconds: 3),
       listenOptions: SpeechListenOptions(
-          onDevice: true, partialResults: true, cancelOnError: true),
+          onDevice: onDevice, partialResults: true, cancelOnError: true),
     );
   }
 
