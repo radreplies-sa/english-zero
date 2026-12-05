@@ -8,7 +8,7 @@ class SrsState {
 }
 
 SrsState sm2(SrsState s, int quality) {
-  assert(quality >= 0 && quality <= 5);
+  quality = quality.clamp(0, 5);
   if (quality < 3) {
     return SrsState(
         ease: (s.ease - 0.2).clamp(1.3, 3.0),

@@ -48,7 +48,7 @@ class _QuizBlockState extends State<QuizBlock> {
       const SizedBox(height: 16),
       if (!done)
         FilledButton(
-            onPressed: sel.every((e) => e != null)
+            onPressed: widget.qs.isNotEmpty && sel.every((e) => e != null)
                 ? () {
                     var c = 0;
                     for (var i = 0; i < widget.qs.length; i++) {

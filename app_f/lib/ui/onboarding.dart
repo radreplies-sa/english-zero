@@ -23,7 +23,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
     final repo = ref.read(contentProvider);
     var i = 0;
     for (final l in repo.all) {
-      if (l.code == code) return i == 0 ? 0 : i;
+      if (l.code == code) return i;
       i += l.units.length;
     }
     return 0;
@@ -41,7 +41,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                 kind: RunKind.placement,
                 exercises: ex,
                 onPlacement: (c, t) {
-                  final idx = ((c * 6) ~/ (t == 0 ? 1 : t + 1)).clamp(0, 5);
+                  final idx = (t <= 0 ? 0 : (c * 6) ~/ (t + 1)).clamp(0, levelCodes.length - 1);
                   setState(() => levelChoice = levelCodes[idx]);
                 }))));
     setState(() => step = 2);
@@ -49,7 +49,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
 
   Future<void> _finish() async {
     final n = ref.read(appProvider.notifier);
-    await n.setKv('start', '${_startIndex(levelChoice) == 0 ? 0 : _startIndex(levelChoice)}');
+    await n.setKv('start', '${_startIndex(levelChoice)}');
     await n.setKv('goal', '$goal');
     await n.setKv('rh', '${time.hour}');
     await n.setKv('rm', '${time.minute}');

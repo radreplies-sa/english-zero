@@ -86,6 +86,10 @@ class SettingsPage extends ConsumerWidget {
               await n.setKv('rh', '${t.hour}');
               await n.setKv('rm', '${t.minute}');
               if (app.remind) await ref.read(reminderProvider).schedule(t.hour, t.minute);
+              if (context.mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                    content: Text('تم حفظ وقت التذكير: ${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}')));
+              }
             }
           },
         ),

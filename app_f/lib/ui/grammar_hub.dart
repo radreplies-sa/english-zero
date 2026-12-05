@@ -108,7 +108,7 @@ class GrammarTopicPage extends StatelessWidget {
                   onPressed: () {
                     final f = ExerciseFactory(const [], const []);
                     final list = [for (final q in qs) f.fromQ(q, '')]..shuffle();
-                    runExercises(context, 'gram-${name.hashCode}', name, list);
+                    runExercises(context, 'gram-${_stableId(name)}', name, list);
                   },
                   child: const Text('تمرّن على هذا الموضوع', style: TextStyle(fontSize: 17))),
             ),
@@ -116,4 +116,13 @@ class GrammarTopicPage extends StatelessWidget {
       ]),
     );
   }
+}
+
+/// Stable across runs and devices (String.hashCode is not guaranteed to be).
+String _stableId(String s) {
+  var h = 0x811c9dc5;
+  for (final u in s.codeUnits) {
+    h = ((h ^ u) * 0x01000193) & 0xffffffff;
+  }
+  return h.toRadixString(16);
 }

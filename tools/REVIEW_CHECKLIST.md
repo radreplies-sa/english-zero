@@ -92,3 +92,9 @@ Legend: DONE / NOT REAL / OPEN (v0.4)
 - study_plan finished text (remaining == 0) and date-reached text: DONE
 - levelNamesAr null-safe: DONE (#9)
 - lib file list sent to Main (all 27 files); settings.dart and dictionary.dart exist.
+## #11 (final round)
+- onboarding placement can never reach top level: NOT REAL (24 answers all right gives 144/25 = 5 = C2); added t<=0 guard and clamp to levelCodes length; _startIndex simplified: DONE
+- sm2 quality clamp: DONE (assert replaced by clamp); interval already clamped 1..3650
+- settings reminder-time SnackBar: DONE
+- grammar_hub stable id (FNV hash instead of hashCode): DONE; search by level/description: OPEN (minor)
+- quiz_block empty qs guard: DONE
